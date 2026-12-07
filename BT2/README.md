@@ -19,3 +19,5 @@ python -B -m BT2.kmeans --data "..\Dataset_vowels" --output "..\KiemTraMFCC" --w
 Với từng nguyên âm, chương trình gom toàn bộ khung MFCC thuộc ⅓ giữa các WAV train và học riêng `K = 2, 3, 4, 5` tâm bằng scikit-learn. Mình chọn khởi tạo `k-means++`, thử 10 lần khởi tạo cho mỗi mô hình và cố định seed `42` để chạy lại. Khi nhận dạng, chương trình lấy trung bình theo khung thành một vector 13 số, tự tính `5K` khoảng cách Euclidean và chọn nhãn của tâm gần nhất.
 
 `centers_mfcc.npz` lưu ma trận `(5, K, 13)` cho từng `K` cùng thứ tự nhãn và seed. Ví dụ `K=3` in 15 khoảng cách theo thứ tự `a1, a2, a3, e1, …, u3`.
+
+Dùng [lệnh đánh giá BT1 và BT2](../BT1/README.md#đánh-giá-bt1-và-bt2-trên-tập-test) để xuất accuracy của bản cơ bản, accuracy cho cả bốn `K` và ma trận nhầm lẫn trên cùng tập test.
