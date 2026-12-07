@@ -1,13 +1,13 @@
 # Bàn giao chuỗi MFCC cho BT3
 
-Chạy từ thư mục gốc của repo với Python 3.11. Trong môi trường Python của nhóm, cài thư viện bằng `python -m pip install -r requirements.txt`. Đặt [Dataset_vowels của thầy](https://drive.google.com/drive/folders/1SusNXGZsUWVgtVE_mUZZauQDS5zrR7bq) ở thư mục cạnh repo hoặc sửa đường dẫn mẫu bên dưới.
+Chạy từ thư mục gốc của repo với Python 3.11. Trong môi trường Python của nhóm, cài thư viện bằng `python -m pip install -r requirements.txt`. Bộ `Dataset_vowels` có sẵn trong repo. Sửa đường dẫn mẫu bên dưới nếu dùng một bản khác của [Dataset_vowels của thầy](https://drive.google.com/drive/folders/1SusNXGZsUWVgtVE_mUZZauQDS5zrR7bq).
 
 ```python
 from pathlib import Path
 
 from speech_processing.mfcc import extract_mfcc_sequence
 
-wav = Path("../Dataset_vowels/NguyenAmHuanLuyen-16k/04MHB/i.wav")
+wav = Path("Dataset_vowels/NguyenAmHuanLuyen-16k/04MHB/i.wav")
 middle = extract_mfcc_sequence(wav, region="middle")
 vowel = extract_mfcc_sequence(wav, region="vowel")
 print(middle.shape, vowel.shape)  # (10, 13) (35, 13)

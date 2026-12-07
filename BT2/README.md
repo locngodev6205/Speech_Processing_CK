@@ -3,7 +3,7 @@
 Từ thư mục gốc của repo, cài thư viện bằng `python -m pip install -r requirements.txt`. Lệnh dưới đây chạy bản cơ bản với năm mẫu huấn luyện và thử nhận dạng một WAV.
 
 ```cmd
-python -B -m BT2.baseline --data "..\Dataset_vowels" --output "..\KiemTraMFCC" --wav "..\Dataset_vowels\NguyenAmHuanLuyen-16k\04MHB\i.wav"
+python -B -m BT2.baseline --data Dataset_vowels --output "..\KiemTraMFCC" --wav "Dataset_vowels\NguyenAmHuanLuyen-16k\04MHB\i.wav"
 ```
 
 Mỗi WAV cho 13 hệ số MFCC mỗi khung trong ⅓ giữa vùng nguyên âm. Chương trình lấy trung bình theo khung để có một vector cho mỗi người nói, rồi lấy trung bình các vector người nói để có một mẫu cho mỗi nguyên âm. Khi nhận dạng, chương trình tính năm khoảng cách Euclidean và chọn nhãn gần nhất theo thứ tự `a/e/i/o/u`.
@@ -13,7 +13,7 @@ Mỗi WAV cho 13 hệ số MFCC mỗi khung trong ⅓ giữa vùng nguyên âm. 
 ## Bản nâng cao với K-means
 
 ```cmd
-python -B -m BT2.kmeans --data "..\Dataset_vowels" --output "..\KiemTraMFCC" --wav "..\Dataset_vowels\NguyenAmHuanLuyen-16k\04MHB\i.wav"
+python -B -m BT2.kmeans --data Dataset_vowels --output "..\KiemTraMFCC" --wav "Dataset_vowels\NguyenAmHuanLuyen-16k\04MHB\i.wav"
 ```
 
 Với từng nguyên âm, chương trình gom toàn bộ khung MFCC thuộc ⅓ giữa các WAV train và học riêng `K = 2, 3, 4, 5` tâm bằng scikit-learn. Mình chọn khởi tạo `k-means++`, thử 10 lần khởi tạo cho mỗi mô hình và cố định seed `42` để chạy lại. Khi nhận dạng, chương trình lấy trung bình theo khung thành một vector 13 số, tự tính `5K` khoảng cách Euclidean và chọn nhãn của tâm gần nhất.

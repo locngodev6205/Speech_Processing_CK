@@ -1,0 +1,9 @@
+﻿configuration,correct,total,accuracy_pct,errors
+fft_512,56,70,80.000000,0
+fft_1024,56,70,80.000000,0
+fft_2048,56,70,80.000000,0
+mfcc_baseline,57,70,81.428571,0
+kmeans_2,63,70,90.000000,0
+kmeans_3,60,70,85.714286,0
+kmeans_4,65,70,92.857143,0
+kmeans_5,61,70,87.142857,0
