@@ -1,0 +1,6 @@
+﻿fold,fit_wav,val_wav,threshold_db,fit_ids,val_ids
+1,110,30,-17.107544676490207,02fva 03mab 04mhb 05mvb 07ftc 08mld 09mpd 10msd 12ftd 14fhh 15mmh 16fth 18mnk 19mxk 20mvk 21mtl 23mtl 24ftl 25mlm 27mcm 29mhn 30ftn,01mda 06ftb 11mvd 17mth 22mhl 28mvn
+2,110,30,-16.595727058432356,01mda 03mab 04mhb 05mvb 06ftb 08mld 09mpd 10msd 11mvd 14fhh 15mmh 16fth 17mth 19mxk 20mvk 21mtl 22mhl 24ftl 25mlm 27mcm 28mvn 30ftn,02fva 07ftc 12ftd 18mnk 23mtl 29mhn
+3,110,30,-16.595727058432356,01mda 02fva 04mhb 05mvb 06ftb 07ftc 09mpd 10msd 11mvd 12ftd 15mmh 16fth 17mth 18mnk 20mvk 21mtl 22mhl 23mtl 25mlm 27mcm 28mvn 29mhn,03mab 08mld 14fhh 19mxk 24ftl 30ftn
+4,115,25,-17.16907796133728,01mda 02fva 03mab 05mvb 06ftb 07ftc 08mld 10msd 11mvd 12ftd 14fhh 16fth 17mth 18mnk 19mxk 21mtl 22mhl 23mtl 24ftl 27mcm 28mvn 29mhn 30ftn,04mhb 09mpd 15mmh 20mvk 25mlm
+5,115,25,-17.47958078111231,01mda 02fva 03mab 04mhb 06ftb 07ftc 08mld 09mpd 11mvd 12ftd 14fhh 15mmh 17mth 18mnk 19mxk 20mvk 22mhl 23mtl 24ftl 25mlm 28mvn 29mhn 30ftn,05mvb 10msd 16fth 21mtl 27mcm

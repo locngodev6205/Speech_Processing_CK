@@ -1,0 +1,2 @@
+﻿interpreter,n_fft,mfcc_count,rate_hz,window_samples,hop_samples,threshold_db,weight_fft_l2,weight_mfcc
+/home/hieu/Documents/School/Semseter 7/.venv/bin/python,512,13,16000,320,160,-17.16907796133728,0.9,0.1

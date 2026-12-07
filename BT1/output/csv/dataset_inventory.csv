@@ -1,0 +1,3 @@
+﻿split,speakers,wav,a,e,i,o,u,sample_rates,missing,unexpected,read_errors
+train,28,140,28,28,28,28,28,"{""16000"": 140}",0,0,0
+test,14,70,14,14,14,14,14,"{""16000"": 70}",0,0,0

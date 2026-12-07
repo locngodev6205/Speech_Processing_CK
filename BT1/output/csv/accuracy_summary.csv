@@ -1,0 +1,3 @@
+﻿split,n_fft,method,correct,total,wrong,errors,accuracy_pct,i_to_u
+validation,512,1E,129,140,11,0,92.14285714285714,2
+test,512,1E,64,70,6,0,91.42857142857143,3
