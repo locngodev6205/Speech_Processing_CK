@@ -1,23 +1,11 @@
 # BT1 · Nhận dạng nguyên âm bằng FFT
 
-Mở [BT1_FFT.ipynb](./BT1_FFT.ipynb) rồi chạy **Restart Kernel and Run All Cells**. Notebook có số liệu, các bước xử lý, phân tích lỗi và nguồn hình theo trang. Phần tính toán nằm trong `vowel_fft.py`, đồ thị nằm trong `figures.py`.
+Từ thư mục gốc của repo, cài thư viện bằng `python -m pip install -r requirements.txt`. Lệnh dưới đây học mẫu từ tập huấn luyện và chạy thử với một WAV trên máy. Đổi đường dẫn nếu `Dataset_vowels` nằm ở vị trí khác.
 
-Từ thư mục này, dùng Python 3.10 trở lên.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python vowel_fft.py
-jupyter lab BT1_FFT.ipynb
+```cmd
+python -B -m BT1.fft --data "..\Dataset_vowels" --output "..\KiemTraFFT" --wav "..\Dataset_vowels\NguyenAmHuanLuyen-16k\04MHB\i.wav"
 ```
 
-Đặt bộ WAV do giảng viên cung cấp vào thư mục `Dataset_vowels` bên cạnh `BT1`. Khi chạy từ `BT1`, chương trình đọc `../Dataset_vowels` và tạo `outputs`. Có thể truyền `--data /đường/dẫn/Dataset_vowels --output /đường/dẫn/kết_quả` khi chạy CLI. Bên trong thư mục dữ liệu giữ hai split và cấu trúc `<mã người nói>/<nhãn>.wav`.
+Đề yêu cầu ba giá trị `N_FFT` là 512, 1024 và 2048. Chương trình lấy độ lớn `abs(FFT)` của toàn bộ `N_FFT` hệ số trong từng khung ở ⅓ giữa đoạn nguyên âm. Sau đó chương trình lấy trung bình theo khung cho từng WAV, rồi lấy trung bình theo người nói cho từng âm. Khi nhận dạng WAV mới, năm khoảng cách Euclidean được in theo thứ tự `a/e/i/o/u`. Mẫu gần nhất quyết định dự đoán. Nếu bằng nhau, chương trình chọn âm xuất hiện trước theo thứ tự đó.
 
-Sau khi chạy, các bảng và hình bên dưới có trong thư mục đầu ra.
-
-- [accuracy.csv](./outputs/accuracy.csv), [predictions_512.csv](./outputs/predictions_512.csv), [predictions_1024.csv](./outputs/predictions_1024.csv), [predictions_2048.csv](./outputs/predictions_2048.csv) và [ma trận chính 512](./outputs/confusion_512.csv).
-- `dataset.csv` có mốc phân đoạn theo mẫu. `train_loso.csv`, `train_visual_audit.csv` và `train_sensitivity.csv` lưu thí nghiệm trên Train. `centroids.npz` chứa các ma trận đầy đủ kích thước `(5, NFFT)`.
-- `outputs/presentation/` có PNG 210 dpi và SVG. Spectrogram trong `03_segmentation_audit.svg` là lớp raster, chữ và trục vẫn là vector.
-
-Dữ liệu giao kèm có 140 WAV Train và 70 WAV Test, trùng 210/210 file của bản ZIP. Đề Word mô tả 105 WAV cho mỗi split. Thực nghiệm này giữ nguyên split theo thư mục. Cả ba NFFT cho 62/70 đúng (88,57%) sau RMS, so với 57/70 (81,43%) với FFT thô cùng ngưỡng.
+File `templates.npz` chứa ba ma trận `(5, 512)`, `(5, 1024)` và `(5, 2048)`. Ba hình `templates_512.png`, `templates_1024.png`, `templates_2048.png` vẽ năm mẫu của từng cấu hình. Do độ lớn phổ FFT của tín hiệu thực đối xứng, các hình chỉ hiển thị phần từ 0 tới 8 kHz để dễ đọc. Phép so khớp sử dụng đủ `N_FFT` chiều.
