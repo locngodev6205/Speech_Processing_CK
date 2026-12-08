@@ -7,7 +7,8 @@ from matplotlib.patches import Rectangle
 import numpy as np
 from scipy.signal import spectrogram
 
-from vowel_fft import BANDS, FFTS, FRAME, FS, HOP, LABELS, WINDOW, frame_gain, magnitude_frames
+from vowel_fft import (BANDS, FFTS, FRAME, FS, HOP, LABELS, WINDOW,
+                       frame_gain, magnitude_frames, segment)
 
 COLORS = dict(zip(LABELS, ("#0072B2", "#A05A00", "#008368", "#B44F86", "#A43A28")))
 BLUE, ORANGE, INK, GRID = "#176093", "#AE4D20", "#1F2937", "#DCE3E9"
@@ -37,7 +38,7 @@ def overview(output, summary):
 
     for y, edge in ((4.7, BLUE), (1.45, ORANGE)):
         box(.18, y, 2.15, "WAV mono\n16 kHz", edge)
-        box(2.75, y, 3.75, "Bỏ DC → STE → 1/3 giữa\n25 ms / 10 ms → RMS → Hamming", edge)
+        box(2.75, y, 3.75, "Bỏ DC → STE ngưỡng Lab → 1/3 giữa\n25 ms / 10 ms → RMS → Hamming", edge)
         box(6.95, y, 2.9, "FFT biên độ\nTrung bình M khung", edge)
         for a, b in ((2.33, 2.75), (6.5, 6.95), (9.85, 10.25)):
             arrow(a, y+.525, b, y+.525, edge)
@@ -45,34 +46,38 @@ def overview(output, summary):
     box(10.25, 1.45, 4.1, "5 khoảng cách Euclidean\nNhãn gần nhất → đánh giá", ORANGE)
     arrow(12.3, 4.7, 12.3, 2.5)
     ax.text(12.5, 3.58, "5 vector cố định", va="center", fontsize=10)
-    ax.text(.18, .45, "Hiệu chỉnh ngưỡng và RMS bằng LOSO trên Train. Hai split giữ nguyên theo bộ dữ liệu.",
+    ax.text(.18, .45, "Ngưỡng tính riêng cho từng WAV. Đối chứng trên Train bằng LOSO theo người nói.",
             color=INK, fontsize=10)
     save(fig, output, "01_pipeline")
 
 
-def segmentation(output, rec, seg, config):
-    fig, axes = plt.subplots(2, 1, sharex=True, figsize=(12, 6.5), layout="constrained")
-    fig.suptitle(f"Phân đoạn và lấy một phần ba ở giữa  ·  Train {rec.name}", x=.06, ha="left")
+def segmentation(output, rec, seg):
+    fig, axes = plt.subplots(3, 1, sharex=True, figsize=(12, 7.2), layout="constrained",
+                             height_ratios=(1, 1, .36))
+    fig.suptitle(f"Ngưỡng thích nghi của bài thực hành  ·  Train {rec.name}", x=.06, ha="left")
     time = np.arange(len(rec.signal)) / FS
     start, end = np.asarray(seg.bounds) / FS
     left, right = np.asarray(seg.thirds) / FS
+    old = segment(rec.signal, method="relative_baseline")
     axes[0].plot(time, rec.signal, color=INK, lw=.65)
-    axes[0].set_ylabel("Biên độ PCM / 32768")
+    for point in np.asarray(old.bounds) / FS:
+        axes[0].axvline(point, color="#84919D", ls=":", lw=1.5)
+    axes[0].set(ylabel="Biên độ PCM / 32768",
+                title="Waveform gốc  ·  biên baseline chấm xám, vùng 1/3 giữa tô xanh đậm")
     for ax in axes:
-        ax.axvspan(start, end, color=BLUE, alpha=.06)
+        ax.axvspan(start, end, color=BLUE, alpha=.07)
         ax.axvspan(left, right, color=BLUE, alpha=.16)
-        ax.axvline(start, color=INK, ls="--", lw=1)
-        ax.axvline(end, color=INK, ls="--", lw=1)
-        ax.axvline(left, color=BLUE, ls=":", lw=1.2)
-        ax.axvline(right, color=BLUE, ls=":", lw=1.2)
+        ax.axvline(start, color=BLUE, ls="--", lw=1)
+        ax.axvline(end, color=BLUE, ls="--", lw=1)
         ax.set_xlim(0, len(time)/FS)
-    for x, name in zip(((start+left)/2, (left+right)/2, (right+end)/2), ("Đầu", "Giữa", "Cuối")):
-        axes[0].text(x, .92, name, color=BLUE, ha="center", transform=axes[0].get_xaxis_transform())
-    centers = (seg.starts + (FRAME-1)/2) / FS
-    axes[1].plot(centers, seg.level_db, color=BLUE, label="STE tương đối")
-    axes[1].axhline(config[0], color=ORANGE, ls="--", label=f"Ngưỡng {config[0]} dB")
-    axes[1].set(xlabel="Thời gian (s)", ylabel="STE (dB so với cực đại)")
-    axes[1].legend(loc="lower right")
+    centers = (seg.starts + seg.endpoint_frame/2) / FS
+    axes[1].plot(centers, seg.energy*1000, color=BLUE, label="Năng lượng khung 30 ms")
+    axes[1].axhline(seg.threshold*1000, color=ORANGE, ls="--",
+                    label=f"T = ½ × {seg.energy.mean():.7f} = {seg.threshold:.7f}")
+    axes[1].set_ylabel("Năng lượng × 1000")
+    axes[1].legend(loc="upper right")
+    axes[2].step(centers, seg.active, where="mid", color=BLUE, lw=1.15)
+    axes[2].set(xlabel="Thời gian (s)", ylabel="Qua T", yticks=[0,1], ylim=(-.14,1.14))
     save(fig, output, "02_segmentation_middle")
 
 
@@ -99,7 +104,7 @@ def train_audit(output, train, segments, summary):
     ax.set(xlabel="Thời gian (s)", ylabel="Tần số (Hz)", ylim=(0, 4500),
            title=f"{rec.name}  ·  IoU thấp nhất ({worst['iou']:.2f})")
     ax.legend(handles=[Line2D([0],[0], color=ORANGE, ls="--", label="Mốc quan sát"),
-                       Line2D([0],[0], color=BLUE, ls=":", label="Biên STE")], loc="upper right")
+                       Line2D([0],[0], color=BLUE, ls=":", label="Biên Lab")], loc="upper right")
     ax = axes[1]
     y = np.arange(len(audit))
     ax.scatter([r["onset_delta_ms"] for r in audit], y, color=BLUE, label="Biên đầu")
@@ -107,7 +112,7 @@ def train_audit(output, train, segments, summary):
     ax.axvline(0, color=INK, lw=.8)
     ax.set_yticks(y, [r["file"] for r in audit], fontsize=9)
     ax.invert_yaxis()
-    ax.set_xlabel("Biên STE trừ mốc quan sát (ms)")
+    ax.set_xlabel("Biên Lab trừ mốc quan sát (ms)")
     ax.legend(loc="best")
     save(fig, output, "03_segmentation_audit")
 
@@ -274,7 +279,7 @@ def error_plot(output, rec, seg, case, nfft, result, order):
     for b in seg.bounds:
         ax.axvline(b/FS, color=INK, ls="--", lw=1)
     ax.axvspan(*(np.asarray(seg.thirds)/FS), color=BLUE, alpha=.2, label="1/3 giữa")
-    ax.set(xlabel="Thời gian (s)", ylabel="Biên độ PCM / 32768", title="WAV và hai biên do STE tìm")
+    ax.set(xlabel="Thời gian (s)", ylabel="Biên độ PCM / 32768", title="WAV và hai biên từ ngưỡng Lab")
     ax.legend(fontsize=9)
     f = np.fft.rfftfreq(nfft, 1/FS)
     length = f.size
@@ -304,19 +309,20 @@ def error_plot(output, rec, seg, case, nfft, result, order):
     save(fig, output, f"09_error_{order}")
 
 
-def calibration_plot(output, calibration, diagnostics, config):
-    rows = sorted(calibration, key=lambda r: r["threshold_db"])
+def calibration_plot(output, rows, diagnostics):
     fig, axes = plt.subplots(1, 2, figsize=(13, 6.5), layout="constrained")
     fig.suptitle("Hiệu chỉnh và kiểm tra độ nhạy trên Train theo người nói", x=.06, ha="left")
     ax = axes[0]
-    ax.axvline(config[0], color=INK, ls=":", lw=.8)
-    ax.set(xlabel="Ngưỡng STE (dB so với đỉnh)", ylabel="Tỷ lệ đúng LOSO (%)",
-           title="Gộp ba NFFT cho mỗi cấu hình", ylim=(63, 94))
-    for rms, color, name in ((False, ORANGE, "FFT thô"), (True, BLUE, "FFT sau RMS")):
-        group = [r for r in rows if r["rms"] == rms]
-        ax.plot([r["threshold_db"] for r in group], [100*r["total_correct"]/r["total"] for r in group],
-                color=color, marker="o", label=name)
-    ax.legend()
+    names = ("Baseline", "Chỉ đổi phân đoạn", "Lab + RMS theo đoạn giữa",
+             "Lab bỏ RMS", "Lab bỏ Hamming FFT", "Lab bỏ DC")
+    positions = np.arange(len(rows))
+    for dx, nfft, color in zip((-.22, 0, .22), FFTS, (ORANGE, BLUE, "#008368")):
+        ax.barh(positions+dx, [r[f"correct_{nfft}"] for r in rows],
+                height=.2, color=color, label=f"NFFT {nfft}")
+    ax.set(yticks=positions, yticklabels=names, xlim=(0, 140), xlabel="Số đúng / 140 WAV",
+           title="Đối chứng từng thay đổi")
+    ax.invert_yaxis()
+    ax.legend(loc="lower left", fontsize=8)
     ax = axes[1]
     mapping = {"tham_chieu": "Gốc", "giua_dich_trai_20_ms": "−20 ms", "giua_dich_phai_20_ms": "+20 ms",
                "gain_x0.5": "Gain ×0,5", "gain_x2": "Gain ×2"}
@@ -332,7 +338,7 @@ def calibration_plot(output, calibration, diagnostics, config):
 
 
 def make_figures(output: Path, train, test, train_seg, test_seg, results, summary,
-                 calibration, diagnostics, config):
+                 calibration, diagnostics):
     output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "figure.titlesize": 17,
                          "axes.titlesize": 12, "axes.titlelocation": "left", "axes.spines.top": False,
@@ -343,10 +349,10 @@ def make_figures(output: Path, train, test, train_seg, test_seg, results, summar
     rec, seg = train[i], train_seg[i]
     best = summary["best_nfft"]
     overview(output, summary)
-    segmentation(output, rec, seg, config)
+    segmentation(output, rec, seg)
     train_audit(output, train, train_seg, summary)
-    framing_fft(output, rec, seg, config[1])
-    averages(output, train, rec, seg, best, results[best], config[1])
+    framing_fft(output, rec, seg, True)
+    averages(output, train, rec, seg, best, results[best], True)
     accuracy_plot(output, summary["accuracy"])
     for nfft in FFTS:
         prototypes(output, nfft, results[nfft]["prototypes"])
@@ -354,4 +360,4 @@ def make_figures(output: Path, train, test, train_seg, test_seg, results, summar
     for order, case in enumerate(summary["error_cases"], 1):
         k = case["index"]
         error_plot(output, test[k], test_seg[k], case, best, results[best], order)
-    calibration_plot(output, calibration, diagnostics, config)
+    calibration_plot(output, calibration, diagnostics)
