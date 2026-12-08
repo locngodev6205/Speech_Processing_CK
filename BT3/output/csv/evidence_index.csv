@@ -1,0 +1,11 @@
+﻿hinh,su_dung,noi_dung
+01_waveform.png · 02_segmentation.png,Slide,Chỉ biên và các khung đầu
+03_mfcc_one_frame.png · 04_mfcc_sequence.png,Hỏi sâu,"Lọc Mel, c₀ và Delta"
+05_hmm_topology.png · 06_train_mfcc_scatter.png,Hỏi sâu,Cạnh hợp lệ và khung train
+07_em_convergence.png,Slide,5 đường EM và số vòng
+08_state_posterior.png,Hỏi sâu,Posterior trạng thái của WAV minh họa
+Mục 7 trong notebook,Slide,Đối chứng bốn phương án trên 5 fold
+10_demo_forward_scores.png,Hỏi sâu,Điểm 5 lớp của cùng WAV
+11_confusion.png,Slide,Accuracy và cặp nhầm
+12_viterbi_five_wavs.png · 13_demo_time_aligned.png,Slide,5 đường và mốc thời gian
+slide_wav_*.png,Slide,"Ba WAV test, mỗi WAV một ảnh bốn giai đoạn"
