@@ -1,10 +1,10 @@
 # BT3 · Hướng dẫn chạy
 
-Bản đóng gói dùng **PA2** theo kết quả của [bt3_ablation.ipynb](../bt3_ablation.ipynb). PA2 tính MFCC trên toàn đoạn có tiếng sau STE. Cách trình bày hình minh chứng tham khảo [bt3.ipynb](../bt3.ipynb), từ đọc WAV đến giải mã Viterbi.
+[BT3.ipynb](BT3.ipynb) chạy từ WAV, quét lưới 27 cấu hình rồi tái lập bốn phương án trên cùng 5 fold theo người nói. Bản chọn **PA2** dùng **toàn đoạn giữ lại sau STE**. Kết quả được khóa bằng validation trước khi đọc bộ test đã dùng.
 
 - [BT3.ipynb](BT3.ipynb) chứa mã, hình từng bước, bảng đối chứng và kết quả.
 - [LyThuyet.md](LyThuyet.md) giải thích công thức và lý do chọn PA2.
-- **output/csv/** chứa bảng và tham số mô hình, **output/picture/** chứa hình PNG của PA2.
+- **output/csv/** chứa bảng đối chứng và tham số mô hình. **output/picture/** chứa hình PNG.
 - **references/** chứa bốn PDF tham khảo cho phần ablation. Liên kết đề và slide HMM nằm ở đầu notebook.
 
 ## Chuẩn bị và chạy
@@ -32,4 +32,19 @@ Dữ liệu WAV ở cùng cấp với thư mục **BT3**, trong **Dataset_vowels
 | [Hội tụ EM](output/picture/07_em_convergence.png) · [Ma trận test](output/picture/11_confusion.png) | Minh chứng huấn luyện và đánh giá |
 | [Viterbi của 5 WAV](output/picture/12_viterbi_five_wavs.png) | Năm đường trạng thái theo danh sách seed 42 |
 
-Bảng đối chứng bốn phương án trên năm fold và biểu đồ chọn PA2 nằm ở **Bước 7**. Bảng test của baseline và PA2 nằm ở **Bước 8**.
+## Mục lục minh chứng khi báo cáo
+
+Mở [PowerPoint DUT](bao_cao/BT3_DUT_PA2.pptx) hoặc [PDF](bao_cao/BT3_DUT_PA2.pdf). Các bảng bên dưới được notebook xuất lại từ WAV.
+
+| Thầy hỏi gì | Mở ở đâu | Chỉ vào số liệu nào |
+|---|---|---|
+| Tham số nào đi từ train sang nhận dạng? | Slide 2 · [Sơ đồ ba luồng](output/picture/workflow_bt3.png) | Ngưỡng STE, thống kê Z và 5 HMM. Từ argmax rẽ hai nhánh sang Viterbi và đánh giá. |
+| 27 cấu hình đã chạy như thế nào? | Bước 7, slide 14 · [Lưới](output/csv/grid_summary.csv) · [Từng fold](output/csv/grid_folds.csv) | 135 kết quả fold. Cấu hình thắng 26–3–1 đạt 120/140 trên baseline. |
+| PA2 thay đổi bước nào? | Slide 4 · [Vùng trên cùng waveform](output/picture/validation_region_features.png) · [Số khung và biên](output/csv/validation_region_example.csv) | 01MDA/a.wav có cùng biên STE. Baseline 9 khung và PA2 30 khung. Hai hàng đặc trưng phân biệt trước Z và sau Z. |
+| PA2 sửa đúng ở đâu trên validation? | Slide 5 và 15 · [Bốn phương án](output/csv/ablation_summary.csv) · [Ghép cặp theo fold](output/csv/validation_paired_by_fold.csv) | 11 sửa đúng và 5 sai thêm. Số đúng tăng 6, trong đó fold 5 tăng 5. |
+| Chuỗi dài và trạng thái cuối khác ra sao? | Slide 16 · [Hình phân bố](output/picture/validation_lengths_states.png) · [Từng WAV](output/csv/validation_wav_states.csv) | Trung vị 10 → 34 khung, kết ở S3 tăng 37 → 139 đường. |
+| Thứ tự vector ảnh hưởng thế nào? | Slide 17 · [Phép thử xáo thứ tự](output/csv/validation_shuffle_summary.csv) | PA2 đúng thứ tự 126/140, xáo thứ tự 124/140, seed 4203. Đây là phép chẩn đoán trên HMM đã fit. |
+| Test thay đổi bao nhiêu? | Slide 6 · [Ma trận đôi](output/picture/test_paired_confusion.png) · [Điểm Forward ghép cặp](output/csv/test_paired_predictions.csv) | Cùng 70 WAV đã dùng. 61 → 68 đúng, 8 sửa đúng, 1 sai thêm. |
+| Ca sửa đúng và ca sai thêm là WAV nào? | Slide 11 và 13 · [Ca sửa đúng](output/picture/test_case_repaired.png) · [Ca sai thêm](output/picture/test_case_regressed.png) | 32MTP/i.wav từ /e/ thành /i/. 42FQT/e.wav từ /e/ thành /o/. Mỗi hình có điểm theo khung và hai đường trong các HMM của PA2. |
+| Huấn luyện và thuật toán được kiểm tra thế nào? | Slide 8 · [Dừng EM](output/csv/em_stop_status.csv) · [EM theo phương án/fold](output/csv/ablation_em_models.csv) · [Đối chiếu 7 đường](output/csv/hmm_algorithm_checks.csv) | EM cuối chạy 3–5 cập nhật, cả 5 dừng theo dung sai. Forward, Viterbi và posterior khớp phép liệt kê. |
+| Đủ năm WAV test ngẫu nhiên chưa? | Bước 9 · [Danh sách seed 42](output/csv/selected_test_wavs.csv) · [Năm đường Viterbi](output/picture/12_viterbi_five_wavs.png) | Năm WAV này được giữ riêng với hai ca ghép cặp phân tích. |

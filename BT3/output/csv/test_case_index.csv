@@ -1,0 +1,3 @@
+﻿case,wav,actual,baseline,pa2
+repaired,32MTP/i.wav,i,e,i
+regressed,42FQT/e.wav,e,e,o

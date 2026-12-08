@@ -1,0 +1,2 @@
+﻿valid_paths,frames,forward,forward_enumerated,viterbi,viterbi_enumerated,path,posterior_max_abs_error,rollback
+7,4,-3.26364400882167,-3.26364400882167,-4.676378105692644,-4.676378105692645,S1 → S2 → S2 → S2,2.220446049250313e-16,pass

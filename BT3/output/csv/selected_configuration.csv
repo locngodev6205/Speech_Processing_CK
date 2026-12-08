@@ -1,2 +1,2 @@
 ﻿method,D,nStates,nMixes,validation_correct,validation_total,accuracy_cv_pct,region,threshold_db,em_max,tol_per_frame,variance_floor,python
-PA2,26,3,1,126,140,90.0,whole_voiced_segment,-15.57538926706889,35,0.01,0.01,/home/hieu/Documents/School/Semseter 7/.venv/bin/python
+PA2,26,3,1,126,140,90.0,whole_segment_after_ste,-15.57538926706889,35,0.01,0.01,/home/hieu/Documents/School/Semseter 7/.venv/bin/python

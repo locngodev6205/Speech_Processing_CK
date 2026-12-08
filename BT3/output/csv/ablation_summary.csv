@@ -1,0 +1,5 @@
+﻿method,correct,total,corrected,regressed,wrong,errors,em_tolerance,em_max_iter,em_rollback,em_error,end_S1,end_S2,end_S3,accuracy_pct
+Baseline,120,140,0,0,20,0,25,0,0,0,54,49,37,85.71428571428571
+PA1,118,140,3,5,22,0,25,0,0,0,54,51,35,84.28571428571429
+PA2,126,140,11,5,14,0,25,0,0,0,0,1,139,90.0
+PA3,116,140,0,4,24,0,25,0,0,0,53,50,37,82.85714285714286

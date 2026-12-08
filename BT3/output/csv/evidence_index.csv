@@ -4,7 +4,12 @@
 05_hmm_topology.png · 06_train_mfcc_scatter.png,Hỏi sâu,Cạnh hợp lệ và khung train
 07_em_convergence.png,Slide,5 đường EM và số vòng
 08_state_posterior.png,Hỏi sâu,Posterior trạng thái của WAV minh họa
-Mục 7 trong notebook,Slide,Đối chứng bốn phương án trên 5 fold
+workflow_bt3.png,Slide,Ba luồng và tham số chuyển từ train
+grid_accuracy.png · grid_folds.csv,Dự phòng,27 cấu hình và điểm từng fold
+validation_paired_by_fold.png · validation_wav_states.csv,Slide,"Đối chứng, độ dài và trạng thái"
+validation_shuffle.png · validation_region_features.png,Dự phòng,"Độ nhạy thứ tự, vùng dùng và đặc trưng 26 chiều"
+test_paired_confusion.png · test_paired_predictions.csv,Slide,Ma trận và 10 điểm Forward ghép cặp
+test_case_repaired.png · test_case_regressed.png,Slide,Ca PA2 sửa đúng và ca sai thêm
 10_demo_forward_scores.png,Hỏi sâu,Điểm 5 lớp của cùng WAV
 11_confusion.png,Slide,Accuracy và cặp nhầm
 12_viterbi_five_wavs.png · 13_demo_time_aligned.png,Slide,5 đường và mốc thời gian

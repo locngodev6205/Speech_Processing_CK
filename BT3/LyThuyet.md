@@ -6,26 +6,30 @@
 |---|---|
 | Baseline | Tính MFCC và delta ở ⅓ giữa đoạn nguyên âm do STE tìm được. |
 | PA1 | Giữ vùng ⅓ giữa, bỏ c₀ tĩnh và giữ delta c₀. |
-| **PA2 · bản chọn** | Giữ nguyên biên STE và dùng **toàn đoạn có tiếng** để tính MFCC và delta. |
+| **PA2 · bản chọn** | Giữ nguyên biên STE và dùng **toàn đoạn giữ lại sau STE** để tính MFCC và delta. |
 | PA3 | Giữ vùng ⅓ giữa, thêm một lượt căn chỉnh Viterbi trên train để khởi tạo Gaussian. |
 
-Baseline và PA2 dùng **26 chiều mỗi khung** gồm 13 MFCC và 13 delta, **3 trạng thái HMM** và **1 Gaussian đường chéo mỗi trạng thái**. Mỗi nguyên âm có một HMM riêng. Notebook đóng gói dùng cấu hình 26–3–1 của [bt3_ablation.ipynb](../bt3_ablation.ipynb) cho cả hai phương án. Cách trình bày hình minh chứng tham khảo [bt3.ipynb](../bt3.ipynb).
+Baseline và PA2 dùng **26 chiều mỗi khung** gồm 13 MFCC và 13 delta, **3 trạng thái HMM** và **1 Gaussian hiệp phương sai đường chéo mỗi trạng thái**. Mỗi nguyên âm có một HMM riêng. [BT3.ipynb](BT3.ipynb) chạy 27 cấu hình trên đặc trưng baseline ở ⅓ giữa. Hòa số WAV đúng thì ưu tiên D nhỏ hơn, tiếp đến ít trạng thái hơn và ít Gaussian hơn. Vòng 2 giữ 26–3–1 để đối chiếu bốn phương án trên cùng fold. PA1 bỏ c₀ tĩnh nên có 25 chiều. Kết quả chạy mới của vòng 1 cũng chọn 26–3–1. Hai vòng chọn trước khi đọc WAV test.
 
 ## 2. Phân đoạn và đặc trưng
 
-Ở 16 kHz, khung dài 400 mẫu (25 ms) và dịch 160 mẫu (10 ms). STE của khung là tổng bình phương các mẫu. Chuyển STE sang dB, sau đó dùng ngưỡng Otsu fit trên train và nối khoảng lặng nội bộ dưới 300 ms. PA2 lấy các khung trong toàn đoạn giữ lại sau phân đoạn.
+Ở 16 kHz, khung dài 400 mẫu (25 ms) và dịch 160 mẫu (10 ms). STE của khung là tổng bình phương các mẫu. Chuyển STE sang dB, dùng ngưỡng Otsu fit trên phần fit của từng fold và áp dụng cho cả fit lẫn validation. Nối các gián đoạn nội bộ dưới 300 ms rồi lấy đoạn hoạt động dài nhất. Toàn đoạn giữ lại sau STE có thể chứa các khung dưới ngưỡng ở vùng được nối.
 
-Nhân Hamming, đệm 0 đến FFT 512, lấy phổ công suất một phía, chiếu qua 26 lọc Mel tam giác rồi lấy log tự nhiên có sàn. DCT-II trực chuẩn giữ c₀–c₁₂. Delta tính từ biến thiên theo thời gian qua hai khung mỗi phía, với giá trị biên lặp lại trong từng WAV. Chuẩn Z chỉ dùng thống kê từ phần fit. Đầu vào HMM là ma trận **T × 26**, với **T** là số khung của từng WAV.
+Nhân Hamming, đệm 0 đến FFT 512, lấy phổ công suất một phía, chiếu qua 26 lọc Mel tam giác rồi lấy log tự nhiên có sàn. DCT-II trực chuẩn giữ c₀–c₁₂. Delta tính từ biến thiên theo thời gian qua hai khung mỗi phía, với giá trị biên lặp lại trong từng WAV. Tính delta riêng trong từng WAV. Fit thống kê chuẩn Z từ phần fit rồi dùng cùng thống kê cho validation. Sau khi khóa phương án, fit lại ngưỡng STE, thống kê Z và từng HMM trên toàn bộ train để dùng cho WAV mới. Đầu vào HMM là ma trận **T × 26**, với **T** là số khung của từng WAV.
 
 ## 3. Học và giải mã HMM
 
-Topology left-to-right bắt đầu ở S1. Tại mỗi khung, đường trạng thái có thể ở lại hoặc tiến một trạng thái. Chuỗi được phép kết thúc ở bất kỳ trạng thái nào. Baum–Welch dùng kỳ vọng trạng thái và chuyển tiếp để cập nhật mô hình. Khi log-likelihood giảm quá dung sai bảo toàn, phục hồi tham số hợp lệ liền trước. Mỗi WAV giữ độ dài riêng để mô hình tính chuyển tiếp trong phạm vi một chuỗi.
+HMM có hướng trái–phải và bắt đầu ở S1. Tại mỗi khung, đường trạng thái có thể ở lại hoặc tiến một trạng thái. Chuỗi được phép kết thúc ở bất kỳ trạng thái nào. S1–S3 là trạng thái ẩn học từ chuỗi. Baum–Welch dùng kỳ vọng trạng thái và chuyển tiếp để cập nhật mô hình. Khi log-likelihood giảm quá dung sai bảo toàn, phục hồi tham số hợp lệ liền trước. Mỗi WAV giữ độ dài riêng để mô hình tính chuyển tiếp trong phạm vi một chuỗi.
 
-**Forward** tính log-likelihood của toàn chuỗi dưới từng HMM. Mô hình chọn nhãn có điểm lớn nhất. **Viterbi** giải mã một đường trạng thái tốt nhất trong HMM của nhãn đã dự đoán. Công thức MFCC, Forward và Viterbi có ở các bước tương ứng trong notebook.
+**Forward** tính log-likelihood của toàn chuỗi dưới từng HMM. Mô hình chọn nhãn có điểm lớn nhất. **Viterbi** giải mã đường trạng thái tốt nhất trong HMM của nhãn đã dự đoán. Đối chiếu nhãn dự đoán với nhãn thật để tính accuracy và ma trận nhầm lẫn. Công thức MFCC, Forward và Viterbi có ở các bước tương ứng trong notebook.
 
 ## 4. Kết quả bản chọn
 
-PA2 đạt **126/140 (90,00%)** qua 5 fold validation tách theo người nói và **68/70 (97,14%)** trên bộ test đã dùng, với 2 sai và 0 lỗi xử lý. Bộ chạy thật có 28 người train, 14 người test và WAV 16 kHz. Bộ 105/105 theo đề chưa được xác nhận. Xem notebook để đối chiếu PA2 với baseline cùng các phương án khác.
+PA2 đạt **126/140 (90,00%)** qua 5 fold validation tách theo người nói và **68/70 (97,14%)** trên bộ test đã dùng, với 2 sai và 0 lỗi xử lý. Bộ chạy thật có 28 người train, 14 người test và WAV 16 kHz. Bộ 105/105 theo đề chưa được xác nhận. Baseline đạt 120/140 trên validation và 61/70 trên test. Trên validation, PA2 sửa đúng 11 WAV và sai thêm 5, tăng ròng 6 WAV đúng, trong đó fold 5 tăng 5. Trên test, PA2 sửa đúng 8 và sai thêm 1.
+
+PA2 giữ nhiều khung hơn, tăng số đường tới S3 và tăng accuracy trên các fold đã chạy. Trung vị độ dài là 10 → 34 khung, số Viterbi kết ở S3 là 37 → 139. Chẩn đoán xáo cả vector 26 chiều trong từng WAV sau khi tính delta và chuẩn Z cho 124/140, so với 126/140 ở đúng thứ tự. Kết quả này đo độ nhạy với thứ tự của mô hình PA2 đã fit. Để xác định nguyên nhân của toàn bộ mức cải thiện cần thêm đối chứng.
+
+Các hình của hai ca test biểu diễn điểm Forward theo nat/khung và so thứ hạng trong từng phương án. CSV lưu cả tổng điểm Forward và số khung. Bộ kiểm tra giả lập liệt kê 7 đường hợp lệ, xác nhận posterior và điểm Forward, Viterbi. Kiểm tra rollback xác nhận phục hồi đầy đủ tham số sau một bước giảm điểm bị ép.
 
 [Bảng accuracy PA2](output/csv/test_accuracy.csv) · [Ma trận test](output/picture/11_confusion.png) · [Notebook và bảng đối chứng](BT3.ipynb)
 
