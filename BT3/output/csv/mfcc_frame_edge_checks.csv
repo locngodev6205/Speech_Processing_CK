@@ -1,0 +1,5 @@
+﻿region_samples,frames,hamming_samples,fft_n,delta_and_delta2_zero
+399,1,399,512,True
+400,1,400,512,True
+401,1,400,512,True
+560,2,400,512,False

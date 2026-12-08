@@ -1,6 +1,6 @@
 # BT3 · Hướng dẫn chạy
 
-[BT3.ipynb](BT3.ipynb) chạy từ WAV, quét lưới 27 cấu hình rồi tái lập bốn phương án trên cùng 5 fold theo người nói. Bản chọn **PA2** dùng **toàn đoạn giữ lại sau STE**. Kết quả được khóa bằng validation trước khi đọc bộ test đã dùng.
+[BT3.ipynb](BT3.ipynb) chạy từ WAV, quét lưới 27 cấu hình trên baseline rồi tái lập bốn phương án trên cùng 5 fold theo người nói. Bản chọn **PA2** dùng **toàn vùng giữ lại sau STE**. Kết quả được khóa bằng validation trước khi đọc bộ test đã dùng.
 
 - [BT3.ipynb](BT3.ipynb) chứa mã, hình từng bước, bảng đối chứng và kết quả.
 - [LyThuyet.md](LyThuyet.md) giải thích công thức và lý do chọn PA2.
@@ -25,7 +25,7 @@ Dữ liệu WAV ở cùng cấp với thư mục **BT3**, trong **Dataset_vowels
 
 | Ảnh | Nội dung |
 |---|---|
-| [WAV 1 · 42FQT/e.wav](output/picture/slide_wav_01_42FQT_e.png) | Waveform và vùng STE, MFCC + delta, điểm Forward và đường Viterbi |
+| [WAV 1 · 42FQT/e.wav](output/picture/slide_wav_01_42FQT_e.png) | Waveform và vùng giữ lại sau STE, MFCC + delta, điểm Forward và đường Viterbi |
 | [WAV 2 · 38MDS/a.wav](output/picture/slide_wav_02_38MDS_a.png) | Bốn giai đoạn trên WAV thứ hai |
 | [WAV 3 · 40MHS/u.wav](output/picture/slide_wav_03_40MHS_u.png) | Bốn giai đoạn trên WAV thứ ba |
 | [Quy trình MFCC của một khung](output/picture/03_mfcc_one_frame.png) | Hamming, phổ công suất, Mel, log-Mel và DCT |
@@ -34,15 +34,16 @@ Dữ liệu WAV ở cùng cấp với thư mục **BT3**, trong **Dataset_vowels
 
 ## Mục lục minh chứng khi báo cáo
 
-Mở [PowerPoint DUT](bao_cao/BT3_DUT_PA2.pptx) hoặc [PDF](bao_cao/BT3_DUT_PA2.pdf). Các bảng bên dưới được notebook xuất lại từ WAV.
+[PowerPoint DUT](bao_cao/BT3_DUT_PA2.pptx) là tệp nguồn của [PDF](bao_cao/BT3_DUT_PA2.pdf). Để xuất lại, mở PPTX trong LibreOffice Impress và chọn xuất PDF. Các bảng bên dưới được notebook xuất lại từ WAV.
 
 | Thầy hỏi gì | Mở ở đâu | Chỉ vào số liệu nào |
 |---|---|---|
 | Tham số nào đi từ train sang nhận dạng? | Slide 2 · [Sơ đồ ba luồng](output/picture/workflow_bt3.png) | Ngưỡng STE, thống kê Z và 5 HMM. Từ argmax rẽ hai nhánh sang Viterbi và đánh giá. |
 | 27 cấu hình đã chạy như thế nào? | Bước 7, slide 14 · [Lưới](output/csv/grid_summary.csv) · [Từng fold](output/csv/grid_folds.csv) | 135 kết quả fold. Cấu hình thắng 26–3–1 đạt 120/140 trên baseline. |
-| PA2 thay đổi bước nào? | Slide 4 · [Vùng trên cùng waveform](output/picture/validation_region_features.png) · [Số khung và biên](output/csv/validation_region_example.csv) | 01MDA/a.wav có cùng biên STE. Baseline 9 khung và PA2 30 khung. Hai hàng đặc trưng phân biệt trước Z và sau Z. |
+| PA2 thay đổi bước nào? | Slide 4 · [Vùng trên cùng waveform](output/picture/validation_region_features.png) · [Số khung và biên](output/csv/validation_region_example.csv) | Hai vạch đứt là biên do STE chọn. Với 01MDA/a.wav, baseline dùng 9 khung và PA2 dùng 30 khung. Hai hàng đặc trưng phân biệt trước Z và sau Z. |
 | PA2 sửa đúng ở đâu trên validation? | Slide 5 và 15 · [Bốn phương án](output/csv/ablation_summary.csv) · [Ghép cặp theo fold](output/csv/validation_paired_by_fold.csv) | 11 sửa đúng và 5 sai thêm. Số đúng tăng 6, trong đó fold 5 tăng 5. |
-| Chuỗi dài và trạng thái cuối khác ra sao? | Slide 16 · [Hình phân bố](output/picture/validation_lengths_states.png) · [Từng WAV](output/csv/validation_wav_states.csv) | Trung vị 10 → 34 khung, kết ở S3 tăng 37 → 139 đường. |
+| Chuỗi dài và trạng thái cuối khác ra sao? | Slide 16 · [Hình phân bố](output/picture/validation_lengths_states.png) · [Từng WAV](output/csv/validation_wav_states.csv) | Trung vị 10 → 34 khung. Số đường kết ở S3 là 37 → 139 trong HMM của nhãn dự đoán, tính riêng theo phương án. |
+| Có vùng nào dưới 25 ms? | Bước 3 · [Kiểm kê WAV thật](output/csv/mfcc_region_audit.csv) · [Kiểm tra code](output/csv/mfcc_frame_edge_checks.csv) | 0 vùng dưới 400 mẫu, nhỏ nhất 1.040 mẫu. Hamming theo số mẫu thực nếu vùng ngắn, sau đó đệm 0 cho FFT 512. |
 | Thứ tự vector ảnh hưởng thế nào? | Slide 17 · [Phép thử xáo thứ tự](output/csv/validation_shuffle_summary.csv) | PA2 đúng thứ tự 126/140, xáo thứ tự 124/140, seed 4203. Đây là phép chẩn đoán trên HMM đã fit. |
 | Test thay đổi bao nhiêu? | Slide 6 · [Ma trận đôi](output/picture/test_paired_confusion.png) · [Điểm Forward ghép cặp](output/csv/test_paired_predictions.csv) | Cùng 70 WAV đã dùng. 61 → 68 đúng, 8 sửa đúng, 1 sai thêm. |
 | Ca sửa đúng và ca sai thêm là WAV nào? | Slide 11 và 13 · [Ca sửa đúng](output/picture/test_case_repaired.png) · [Ca sai thêm](output/picture/test_case_regressed.png) | 32MTP/i.wav từ /e/ thành /i/. 42FQT/e.wav từ /e/ thành /o/. Mỗi hình có điểm theo khung và hai đường trong các HMM của PA2. |

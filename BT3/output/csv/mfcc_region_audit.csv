@@ -1,0 +1,17 @@
+﻿split,method,regions_checked,skipped_errors,min_samples,short_regions
+fit_cv,Baseline,560,0,1040,0
+fit_cv,PA1,560,0,1040,0
+fit_cv,PA2,560,0,3120,0
+fit_cv,PA3,560,0,1040,0
+validation,Baseline,140,0,1040,0
+validation,PA1,140,0,1040,0
+validation,PA2,140,0,3120,0
+validation,PA3,140,0,1040,0
+train,Baseline,140,0,1040,0
+train,PA1,140,0,1040,0
+train,PA2,140,0,3120,0
+train,PA3,140,0,1040,0
+test,Baseline,70,0,1147,0
+test,PA1,70,0,1147,0
+test,PA2,70,0,3440,0
+test,PA3,70,0,1147,0
