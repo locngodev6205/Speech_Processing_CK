@@ -246,49 +246,49 @@
   "train_loso": [
     {
       "variant": "baseline",
-      "correct_512": 125,
-      "correct_1024": 125,
-      "correct_2048": 125,
+      "correct_512": 126,
+      "correct_1024": 126,
+      "correct_2048": 126,
       "total": 140,
       "padded_files": 0
     },
     {
       "variant": "chi_doi_phan_doan",
-      "correct_512": 125,
-      "correct_1024": 125,
-      "correct_2048": 125,
+      "correct_512": 128,
+      "correct_1024": 128,
+      "correct_2048": 128,
       "total": 140,
       "padded_files": 0
     },
     {
       "variant": "lab",
-      "correct_512": 125,
-      "correct_1024": 125,
-      "correct_2048": 125,
+      "correct_512": 128,
+      "correct_1024": 128,
+      "correct_2048": 128,
       "total": 140,
       "padded_files": 0
     },
     {
       "variant": "lab_khong_rms",
-      "correct_512": 100,
-      "correct_1024": 100,
-      "correct_2048": 100,
+      "correct_512": 97,
+      "correct_1024": 97,
+      "correct_2048": 97,
       "total": 140,
       "padded_files": 0
     },
     {
       "variant": "lab_khong_hamming_fft",
       "correct_512": 123,
-      "correct_1024": 122,
-      "correct_2048": 122,
+      "correct_1024": 123,
+      "correct_2048": 123,
       "total": 140,
       "padded_files": 0
     },
     {
       "variant": "lab_khong_dc",
-      "correct_512": 125,
-      "correct_1024": 125,
-      "correct_2048": 125,
+      "correct_512": 128,
+      "correct_1024": 128,
+      "correct_2048": 128,
       "total": 140,
       "padded_files": 0
     }
@@ -321,10 +321,10 @@
       -0.31113497620961705
     ],
     "median_vowel_ms": 280.0,
-    "median_frames": 7.0,
+    "median_frames": 34.0,
     "range_frames": [
-      4,
-      11
+      19,
+      49
     ],
     "padded_files": 0
   },
@@ -354,10 +354,10 @@
       -1.079628453083833
     ],
     "median_vowel_ms": 265.0,
-    "median_frames": 7.0,
+    "median_frames": 32.0,
     "range_frames": [
-      4,
-      10
+      19,
+      43
     ],
     "padded_files": 0
   },
@@ -365,42 +365,45 @@
   "pcm_overlap": [],
   "endpoint_method": "lab_mean_energy",
   "endpoint_frame": 480,
+  "endpoint_hop": 160,
+  "fft_frame": 160,
+  "fft_hop": 40,
   "rms": "middle_samples",
   "best_nfft": 512,
   "error_cases": [
     {
-      "index": 52,
-      "file": "42FQT/i.wav",
+      "index": 37,
+      "file": "39MTS/i.wav",
       "true": "i",
       "predicted": "u",
       "pair_count": 3,
-      "d_true": 251.37423604696903,
-      "d_pred": 245.17805965178155,
-      "delta": 3076.725613584754,
+      "d_true": 65.50915952994633,
+      "d_pred": 57.13074739456396,
+      "delta": 1027.527684458481,
       "band_delta": [
-        -915.0617712723567,
-        2206.551720922514,
-        248.50556878203741,
-        1287.6380829922227,
-        249.09201216033426
+        906.7683047124114,
+        -1751.0542268211623,
+        82.68644411428643,
+        1629.5674349274288,
+        159.5597275255165
       ],
-      "peak_bin_hz": 500.0
+      "peak_bin_hz": 437.5
     },
     {
-      "index": 23,
-      "file": "36MAQ/o.wav",
-      "true": "o",
-      "predicted": "a",
-      "pair_count": 2,
-      "d_true": 175.23664456844133,
-      "d_pred": 172.90196050133554,
-      "delta": 812.793654400848,
+      "index": 15,
+      "file": "35MMQ/a.wav",
+      "true": "a",
+      "predicted": "o",
+      "pair_count": 1,
+      "d_true": 88.04599671881576,
+      "d_pred": 47.68082720735291,
+      "delta": 5478.636255032268,
       "band_delta": [
-        -34.40927838944796,
-        2780.892336081722,
-        -2251.0433217905165,
-        -60.0646587051192,
-        377.4185772042101
+        1.5883425397319826,
+        2105.876924583552,
+        3219.8857296615197,
+        163.6282408895637,
+        -12.342982642099924
       ],
       "peak_bin_hz": 906.25
     }
@@ -428,26 +431,26 @@
       3
     ],
     [
-      2,
       1,
       0,
-      11,
+      0,
+      13,
       0
     ],
     [
       0,
       0,
-      2,
       0,
-      12
+      0,
+      14
     ]
   ],
   "train_loso_confusion_512": [
     [
       25,
-      1,
       0,
-      2,
+      0,
+      3,
       0
     ],
     [
@@ -474,36 +477,36 @@
     [
       0,
       0,
-      3,
       0,
-      25
+      0,
+      28
     ]
   ],
   "prediction_agreement": true,
   "accuracy": [
     {
       "nfft": 512,
-      "correct": 60,
+      "correct": 64,
       "total": 70,
-      "accuracy_pct": 85.71428571428571,
+      "accuracy_pct": 91.42857142857143,
       "report_matrix": true,
       "raw_correct": 58,
       "raw_accuracy_pct": 82.85714285714286
     },
     {
       "nfft": 1024,
-      "correct": 60,
+      "correct": 64,
       "total": 70,
-      "accuracy_pct": 85.71428571428571,
+      "accuracy_pct": 91.42857142857143,
       "report_matrix": false,
       "raw_correct": 58,
       "raw_accuracy_pct": 82.85714285714286
     },
     {
       "nfft": 2048,
-      "correct": 60,
+      "correct": 64,
       "total": 70,
-      "accuracy_pct": 85.71428571428571,
+      "accuracy_pct": 91.42857142857143,
       "report_matrix": false,
       "raw_correct": 58,
       "raw_accuracy_pct": 82.85714285714286

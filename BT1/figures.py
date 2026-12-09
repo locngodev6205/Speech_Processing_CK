@@ -7,8 +7,8 @@ from matplotlib.patches import Rectangle
 import numpy as np
 from scipy.signal import spectrogram
 
-from vowel_fft import (BANDS, FFTS, FRAME, FS, HOP, LABELS, WINDOW,
-                       frame_gain, magnitude_frames, segment)
+from vowel_fft import (BANDS, FFTS, FRAME, FS, LABELS, WINDOW,
+                       frame_gain, magnitude_frames)
 
 COLORS = dict(zip(LABELS, ("#0072B2", "#A05A00", "#008368", "#B44F86", "#A43A28")))
 BLUE, ORANGE, INK, GRID = "#176093", "#AE4D20", "#1F2937", "#DCE3E9"
@@ -38,7 +38,7 @@ def overview(output, summary):
 
     for y, edge in ((4.7, BLUE), (1.45, ORANGE)):
         box(.18, y, 2.15, "WAV mono\n16 kHz", edge)
-        box(2.75, y, 3.75, "Bỏ DC → STE ngưỡng Lab → 1/3 giữa\n25 ms / 10 ms → RMS → Hamming", edge)
+        box(2.75, y, 3.75, "Bỏ DC → STE ngưỡng Lab → 1/3 giữa\n10 ms / 2,5 ms → RMS → Hamming", edge)
         box(6.95, y, 2.9, "FFT biên độ\nTrung bình M khung", edge)
         for a, b in ((2.33, 2.75), (6.5, 6.95), (9.85, 10.25)):
             arrow(a, y+.525, b, y+.525, edge)
@@ -58,12 +58,9 @@ def segmentation(output, rec, seg):
     time = np.arange(len(rec.signal)) / FS
     start, end = np.asarray(seg.bounds) / FS
     left, right = np.asarray(seg.thirds) / FS
-    old = segment(rec.signal, method="relative_baseline")
     axes[0].plot(time, rec.signal, color=INK, lw=.65)
-    for point in np.asarray(old.bounds) / FS:
-        axes[0].axvline(point, color="#84919D", ls=":", lw=1.5)
     axes[0].set(ylabel="Biên độ PCM / 32768",
-                title="Waveform gốc  ·  biên baseline chấm xám, vùng 1/3 giữa tô xanh đậm")
+                title="Waveform gốc  ·  vùng 1/3 giữa tô xanh đậm")
     for ax in axes:
         ax.axvspan(start, end, color=BLUE, alpha=.07)
         ax.axvspan(left, right, color=BLUE, alpha=.16)
@@ -137,13 +134,13 @@ def framing_fft(output, rec, seg, normalize):
             ax.axvspan(x, x+FRAME/FS*1000, color=color, alpha=.13)
             ax.plot([x, x+FRAME/FS*1000], [.95-.07*(offset+1)]*2, color=color, lw=2,
                     transform=ax.get_xaxis_transform())
-    ax.set(title="Ba khung kề nhau (dịch 10 ms)", xlabel="Thời gian của WAV (ms)", ylabel="Biên độ đã bỏ DC")
+    ax.set(title="Ba khung kề nhau (dịch 2,5 ms)", xlabel="Thời gian của WAV (ms)", ylabel="Biên độ đã bỏ DC")
     ax = axes[0, 1]
     tx = np.arange(FRAME)/FS*1000
     ax.plot(tx, wave, color="#6B7682", label="Khung sau chuẩn RMS", lw=.85)
     ax.plot(tx, y, color=BLUE, label="Sau Hamming", lw=1.1)
     ax.plot(tx, WINDOW, color=ORANGE, ls="--", label="Trọng số Hamming", lw=1)
-    ax.set(title=f"Khung bắt đầu tại mẫu {start} (400 mẫu)", xlabel="Thời gian trong khung (ms)",
+    ax.set(title=f"Khung bắt đầu tại mẫu {start} ({FRAME} mẫu)", xlabel="Thời gian trong khung (ms)",
            ylabel="Biên độ tương đối / trọng số")
     ax.legend(fontsize=9, ncol=1, loc="upper right")
     ax = axes[1, 0]
@@ -313,7 +310,7 @@ def calibration_plot(output, rows, diagnostics):
     fig, axes = plt.subplots(1, 2, figsize=(13, 6.5), layout="constrained")
     fig.suptitle("Hiệu chỉnh và kiểm tra độ nhạy trên Train theo người nói", x=.06, ha="left")
     ax = axes[0]
-    names = ("Baseline", "Chỉ đổi phân đoạn", "Lab + RMS theo đoạn giữa",
+    names = ("STE −20 dB", "Lab + RMS theo khung", "Lab + RMS theo đoạn giữa",
              "Lab bỏ RMS", "Lab bỏ Hamming FFT", "Lab bỏ DC")
     positions = np.arange(len(rows))
     for dx, nfft, color in zip((-.22, 0, .22), FFTS, (ORANGE, BLUE, "#008368")):

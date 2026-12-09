@@ -1,0 +1,22 @@
+﻿config,nfft,file,true,baseline,predicted,change,wav
+middle_short,512,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+middle_short,512,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+middle_short,512,40MHS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/u.wav
+middle_short,512,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav
+middle_short,1024,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+middle_short,1024,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+middle_short,1024,40MHS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/u.wav
+middle_short,1024,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav
+middle_short,2048,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+middle_short,2048,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+middle_short,2048,40MHS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/u.wav
+middle_short,2048,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav
+whole_short,512,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+whole_short,512,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+whole_short,512,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav
+whole_short,1024,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+whole_short,1024,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+whole_short,1024,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav
+whole_short,2048,36MAQ/o.wav,o,a,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav
+whole_short,2048,40MHS/o.wav,o,e,o,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/40MHS/o.wav
+whole_short,2048,41MVS/u.wav,u,i,u,sai→đúng,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/41MVS/u.wav

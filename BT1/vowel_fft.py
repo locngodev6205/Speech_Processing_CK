@@ -17,7 +17,9 @@ DATA = HERE.parent / "Dataset_vowels"
 OUTPUT = HERE / "outputs"
 SPLITS = {"Train": "NguyenAmHuanLuyen-16k", "Test": "NguyenAmKiemThu-16k"}
 LABELS = tuple("aeiou")
-FS, FRAME, HOP = 16000, 400, 160
+FS, FRAME, HOP = 16000, 160, 40
+ENDPOINT_HOP = 160
+RELATIVE_BASELINE_FRAME = 400
 FFTS = (512, 1024, 2048)
 WINDOW = np.hamming(FRAME)
 ENDPOINT_FRAME = 480  # 30 ms, Time-domain lab §3, pp. 8–9.
@@ -89,17 +91,17 @@ def segment(signal, shift_middle=0, *, method=METHOD, remove_dc=True):
     x = signal - signal.mean() if remove_dc else signal
     if method == METHOD:
         length = ENDPOINT_FRAME
-        starts = np.arange(0, len(x) - length + 1, HOP)
+        starts = np.arange(0, len(x) - length + 1, ENDPOINT_HOP)
         if not starts.size:
             raise ValueError("Phân đoạn cần ít nhất 30 ms")
         windows = np.lib.stride_tricks.sliding_window_view(x, length)[starts]
         energy = np.mean((windows * ENDPOINT_WINDOW) ** 2, axis=1)
         threshold = float(energy.mean() / 2)
         # Lab đặt phép đo ở tâm. Gán một ô rộng một hop quanh mỗi tâm.
-        endpoint_margin = (length - HOP) // 2
+        endpoint_margin = (length - ENDPOINT_HOP) // 2
     elif method == "relative_baseline":
-        length = FRAME
-        starts = np.arange(0, len(x) - length + 1, HOP)
+        length = RELATIVE_BASELINE_FRAME
+        starts = np.arange(0, len(x) - length + 1, ENDPOINT_HOP)
         windows = np.lib.stride_tricks.sliding_window_view(x, length)[starts]
         energy = np.mean(windows ** 2, axis=1)
         threshold = float(energy.max() * 10 ** (BASELINE_DB / 10))
@@ -344,7 +346,8 @@ def run(root=DATA, output=OUTPUT):
                "train_loso": calibration, "train_selected_nfft": train_nfft,
                "test_previously_observed": True, "train": describe(train, train_seg), "test": describe(test, test_seg),
                "speaker_overlap": shared_speakers, "pcm_overlap": shared_pcm,
-               "endpoint_method": METHOD, "endpoint_frame": ENDPOINT_FRAME, "rms": "middle_samples", "best_nfft": best,
+               "endpoint_method": METHOD, "endpoint_frame": ENDPOINT_FRAME, "endpoint_hop": ENDPOINT_HOP,
+               "fft_frame": FRAME, "fft_hop": HOP, "rms": "middle_samples", "best_nfft": best,
                "error_cases": cases, "best_confusion": results[best]["cm"].tolist()}
     test_labels = np.asarray([r.label for r in test])
     train_labels = np.asarray([r.label for r in train])
