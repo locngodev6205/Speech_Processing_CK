@@ -21,10 +21,10 @@ Kho lưu trữ này tổng hợp mã nguồn, dữ liệu, kết quả thực ng
 ## 2. Mục tiêu bài tập cuối kỳ
 
 - Xây dựng và đánh giá các hệ thống **nhận dạng năm nguyên âm tiếng Việt không phụ thuộc người nói** (`/a/`, `/e/`, `/i/`, `/o/`, `/u/`) từ tệp âm thanh WAV 16 kHz (mono, PCM 16-bit) theo lộ trình từ đặc trưng phổ tĩnh đến mô hình chuỗi thời gian:
-  - **BT1 (20%):** Đặc trưng phổ biên độ FFT ($N_{\text{FFT}} \in \{512, 1024, 2048\}$) và so khớp mẫu bằng khoảng cách Euclidean.
-  - **BT2 (20%):** Đặc trưng MFCC 13 chiều ở bản cơ bản (5 mẫu) và bản nâng cao dùng phân cụm K-means ($K \in \{2, 3, 4, 5\}$ tâm/nguyên âm).
-  - **BT3 (30%):** Đặc trưng chuỗi MFCC kèm đạo hàm động ($\Delta, \Delta\Delta$) và 5 mô hình Markov ẩn hỗn hợp Gaussian (GMM–HMM), chọn siêu tham số bằng cross-validation theo người nói, huấn luyện bằng Baum–Welch (EM), nhận dạng bằng Forward và minh họa chuỗi trạng thái tối ưu bằng Viterbi.
-  - **BT4 (30% – đang thực hiện):** Mở rộng GMM–HMM sang bài toán nhận dạng từ đơn rời rạc với đặc trưng MFCC 39 chiều.
+  - **BT1:** Đặc trưng phổ biên độ FFT ($N_{\text{FFT}} \in \{512, 1024, 2048\}$) và so khớp mẫu bằng khoảng cách Euclidean.
+  - **BT2:** Đặc trưng MFCC 13 chiều ở bản cơ bản (5 mẫu) và bản nâng cao dùng phân cụm K-means ($K \in \{2, 3, 4, 5\}$ tâm/nguyên âm).
+  - **BT3:** Đặc trưng chuỗi MFCC kèm đạo hàm động ($\Delta, \Delta\Delta$) và 5 mô hình Markov ẩn hỗn hợp Gaussian (GMM–HMM), chọn siêu tham số bằng cross-validation theo người nói, huấn luyện bằng Baum–Welch (EM), nhận dạng bằng Forward và minh họa chuỗi trạng thái tối ưu bằng Viterbi.
+  - **BT4 (đang thực hiện):** Mở rộng GMM–HMM sang bài toán nhận dạng từ đơn rời rạc với đặc trưng MFCC 39 chiều.
 
 ## 3. Tổng quan BT1 – Nhận dạng nguyên âm bằng đặc trưng phổ FFT
 
