@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from threadpoolctl import threadpool_limits
+from sklearn.preprocessing import StandardScaler
 
 from BT1.fft import FFT_SIZES, mean_fft
 from BT2 import baseline, kmeans
@@ -91,6 +92,14 @@ def train_model(records, speakers, config, variant):
                 raise ValueError(f"Training input {speaker}/{vowel}: {error}")
             sequences[vowel].append(values[feature])
     scaler = None
+    if variant == "scaled":
+        sequences_all = [seq for group in sequences.values() for seq in group]
+        if config.startswith("kmeans_"):
+            observations = np.concatenate(sequences_all)
+        else:
+            observations = np.stack([seq.mean(axis=0) for seq in sequences_all])
+        scaler = StandardScaler().fit(observations)
+        sequences = {v: [scaler.transform(seq) for seq in group] for v, group in sequences.items()}
     if config.startswith("kmeans_"):
         k = int(config.split("_")[1])
         centers = kmeans.fit_centers(sequences, (k,))[k]
@@ -111,6 +120,8 @@ def predict(records, speakers, model, config, variant, split, fold):
             distances = []
             if not error:
                 vector = values[feature].mean(axis=0)
+                if scaler is not None:
+                    vector = scaler.transform(vector[None, :])[0]
                 flat = centers.reshape(-1, len(vector))
                 labels = np.repeat(VOWELS, centers.shape[1])
                 label, distances = nearest_template(vector, flat, labels)
@@ -127,8 +138,10 @@ def configurations(variant, out):
         return BASE
     if variant == "logfft":
         return ["fft_512"]
-    if variant == "rms":
+    if variant in {"rms", "scaled"}:
         k = json.loads((out / "base/k_lock.json").read_text())["k"]
+        if variant == "scaled":
+            return ["mfcc_baseline", f"kmeans_{k}"]
         return [*(f"fft_{n}" for n in FFT_SIZES), "mfcc_baseline", f"kmeans_{k}"]
     raise ValueError(f"Unknown variant: {variant}")
 
@@ -140,17 +153,39 @@ def validation(data, out, variant):
         raise ValueError("Training speakers differ from the frozen protocol")
     configs = configurations(variant, out)
     records = load_split(train_dir, speakers, variant, configs)
-    rows, scores = [], []
+    rows, scores, scales = [], [], []
     for fold, held_out in enumerate(FOLDS, 1):
         train = sorted(set(speakers) - set(held_out))
         for config in configs:
             model = train_model(records, train, config, variant)
+            if variant == "scaled":
+                _, centers_raw, _ = train_model(records, train, config, "base")
+                _, centers_scaled, scaler = model
+                # Contribution to distance to the closest center of the true class.
+                sums = np.zeros((2, 13))
+                for speaker in held_out:
+                    for index, vowel in enumerate(VOWELS):
+                        values, _, error = records[f"{speaker}/{vowel}.wav"]
+                        if error:
+                            continue
+                        raw = values["mfcc"].mean(axis=0)
+                        normalized = scaler.transform(raw[None, :])[0]
+                        for j, (x, centers) in enumerate(((raw, centers_raw), (normalized, centers_scaled))):
+                            squared = (centers[index] - x)**2
+                            sums[j] += squared[squared.sum(axis=1).argmin()]
+                fractions = sums / sums.sum(axis=1, keepdims=True)
+                for i in range(13):
+                    scales.append(dict(config=config, fold=fold, coefficient=f"c{i}", mean=scaler.mean_[i],
+                                       scale=scaler.scale_[i], train_speakers=" ".join(train),
+                                       raw_squared_share=fractions[0,i], scaled_squared_share=fractions[1,i]))
             predictions = predict(records, held_out, model, config, variant, "validation", fold)
             rows.extend(predictions)
             scores.append(dict(config=config, fold=fold, correct=sum(r["correct"] for r in predictions),
                                total=len(predictions)))
     write_rows(out / variant / "validation.csv", rows)
     write_rows(out / variant / "fold_scores.csv", scores)
+    if scales:
+        write_rows(out / variant / "scales_and_contributions.csv", scales)
     totals = {c: sum(r["correct"] for r in scores if r["config"] == c) for c in configs}
     print(variant, totals)
     if variant == "base":
@@ -160,7 +195,7 @@ def validation(data, out, variant):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["base", "rms", "logfft"])
+    parser.add_argument("stage", choices=["base", "rms", "logfft", "scaled"])
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()

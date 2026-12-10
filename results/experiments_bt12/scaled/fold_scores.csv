@@ -1,0 +1,9 @@
+﻿config,fold,correct,total
+mfcc_baseline,1,30,35
+kmeans_2,1,27,35
+mfcc_baseline,2,32,35
+kmeans_2,2,29,35
+mfcc_baseline,3,34,35
+kmeans_2,3,30,35
+mfcc_baseline,4,30,35
+kmeans_2,4,33,35
