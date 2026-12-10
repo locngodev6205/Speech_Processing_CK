@@ -1,0 +1,35 @@
+{
+  "train": {
+    "wavs": 140,
+    "speakers": 28,
+    "frames": 4602,
+    "min_frames": 19,
+    "sha256": "787b010304861ee6b18a4c9cbcd1323ede906831d18c025e1bf53997146f2d76",
+    "timing": {
+      "preprocessing": 111.94705399975646,
+      "MFCC_dynamic": 120.01857099858171,
+      "MFCC_static": 80.84535599846276,
+      "MFCC_26": 105.551437000031,
+      "FFT_512": 72.37428699954762,
+      "FFT_1024": 61.44012000004295,
+      "FFT_2048": 140.43434099949081
+    }
+  },
+  "test": {
+    "wavs": 70,
+    "speakers": 14,
+    "frames": 2191,
+    "min_frames": 19,
+    "sha256": "a877c83eda4e8d25ae9fab2a33e44ca740e321d77f5acfa792830cb6cc36c03f",
+    "timing": {
+      "preprocessing": 46.28562700054317,
+      "MFCC_dynamic": 31.940909999320866,
+      "MFCC_static": 22.36819099925924,
+      "MFCC_26": 28.174263999972027,
+      "FFT_512": 15.57895199948689,
+      "FFT_1024": 29.458128999976907,
+      "FFT_2048": 58.26033099947381
+    }
+  },
+  "historical_test": true
+}

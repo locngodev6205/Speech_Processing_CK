@@ -1,0 +1,292 @@
+{
+  "images": [
+    {
+      "path": "outputs/01_log_mel/01_log_mel_input.png",
+      "id": "628c80ee7af4f6bfcb52",
+      "digest": "444f576d63316b80e3a1daf045931d528f7fea1bc066fbb520c01e6c97ae93ca",
+      "width": 2046,
+      "height": 676,
+      "frames": 1
+    },
+    {
+      "path": "outputs/02_cosine_bases/01_k00_to_05.png",
+      "id": "60032b56e83c20904900",
+      "digest": "7dfc845b78cddaf526875e5f635296b57ff64f80bdfd0a922ed120e2e7ec9195",
+      "width": 2574,
+      "height": 1509,
+      "frames": 1
+    },
+    {
+      "path": "outputs/02_cosine_bases/07_k06_to_11.png",
+      "id": "165ff9d68800921c91dc",
+      "digest": "76aa2ae6c8c9f292ab2d6ef9e1a54a935cc6df4c03fdde0d5dad44f389f3057f",
+      "width": 2574,
+      "height": 1509,
+      "frames": 1
+    },
+    {
+      "path": "outputs/02_cosine_bases/13_k12_to_17.png",
+      "id": "d51b1b4d83c7985d2494",
+      "digest": "9f7d2d2bb68ffd72d146d90eb4ade4c9037e21a156f957b790a0edc0b4d9d830",
+      "width": 2574,
+      "height": 1509,
+      "frames": 1
+    },
+    {
+      "path": "outputs/02_cosine_bases/19_k18_to_25.png",
+      "id": "f84ea0cccc61c2307eab",
+      "digest": "49a4dab9363fc07fd89b962fd9d5d221615ce3259ce6ed8c7c09427f3c0db844",
+      "width": 2574,
+      "height": 2013,
+      "frames": 1
+    },
+    {
+      "path": "outputs/03_coefficients/000_compute_c00.png",
+      "id": "f45b4194509ddfb65d76",
+      "digest": "db834d287644d7f813eefa870e289da1446b88650170024e27e3492a98964a57",
+      "width": 2079,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/03_coefficients/001_compute_c01.png",
+      "id": "866e594bd8fd09beb746",
+      "digest": "f0d6242b4b3bcf2e182aabbf481b4de5ff309c93ce0f86eaa572a82daafbd659",
+      "width": 2079,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/03_coefficients/002_compute_c02.png",
+      "id": "bccb51c63554c2e118e4",
+      "digest": "3baaaf8ff78c4f62b68fd3e261b10ee832ccdbd44e9d26017ed36684c90cdf5a",
+      "width": 2079,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/03_coefficients/003_compute_c03.png",
+      "id": "386ebb5c246af29f78a5",
+      "digest": "74ee3871e3397525727a93f9b2798bceac0dd45c31526aff41e5bf4d909f92e4",
+      "width": 2079,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/03_coefficients/012_compute_c12.png",
+      "id": "8a0b11b63b6a663e3ec5",
+      "digest": "3251cfcd86d27e449fe6a52199fe1db263e6158a66b6431bc08e94330c6cf707",
+      "width": 2079,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/04_matrix/01_matrix_times_vector.png",
+      "id": "be0c2d0727181890e75a",
+      "digest": "573d6e281a2c3775a985a793c6c548f4761643294f66f441f7b8992af622b4e9",
+      "width": 2277,
+      "height": 940,
+      "frames": 1
+    },
+    {
+      "path": "outputs/05_idct_components/01_k00_to_05.png",
+      "id": "aa86eb048554947bad8c",
+      "digest": "b89d91fc3aee6c63a8340e95a4a5d56dc0732951b51f6ee37d9fb068eec8b788",
+      "width": 2574,
+      "height": 1311,
+      "frames": 1
+    },
+    {
+      "path": "outputs/05_idct_components/07_k06_to_11.png",
+      "id": "255163f1f407905626e2",
+      "digest": "d99fcb8caab50bbd3a5f7f880e58b17f3e09fdd4ef7159e78edc15af9f3a446a",
+      "width": 2574,
+      "height": 1311,
+      "frames": 1
+    },
+    {
+      "path": "outputs/05_idct_components/13_k12_to_17.png",
+      "id": "c7ba327bfb83feca1c81",
+      "digest": "83a45bccea3c6d29910043d5777ff2ac1936ee081296dc3b15c09edc19293997",
+      "width": 2574,
+      "height": 1311,
+      "frames": 1
+    },
+    {
+      "path": "outputs/05_idct_components/19_k18_to_25.png",
+      "id": "03723bb67f3f0c7d8a7c",
+      "digest": "a6ebbc94b902edcca8e8df9ba0cc3e818c09c43b4ec60784bf171eeb133331b5",
+      "width": 2574,
+      "height": 1749,
+      "frames": 1
+    },
+    {
+      "path": "outputs/05_idct_components/99_cumulative_sum.png",
+      "id": "78179e6a55ab33401a8c",
+      "digest": "faf531ba01f423d98382cb33ea526de05c000d0734f1cb9f4c8f1dc75f17a370",
+      "width": 1716,
+      "height": 1138,
+      "frames": 1
+    },
+    {
+      "path": "outputs/06_reconstruction/01_idct_eight_counts.png",
+      "id": "e833f3dccb193d2720c1",
+      "digest": "0186ad8a9de35d933dd80f59dc285c2d8e265733d69bda2fd182d57b56361e47",
+      "width": 1980,
+      "height": 1831,
+      "frames": 1
+    },
+    {
+      "path": "outputs/06_reconstruction/02_distortion_and_squared_energy.png",
+      "id": "a00a8b9f5a61baaba4cf",
+      "digest": "cf3dee7fde6d1d7ce4b56d9dcde8a44f64433d92bd8bf523e4bd99c1cdd87cee",
+      "width": 1897,
+      "height": 717,
+      "frames": 1
+    },
+    {
+      "path": "outputs/06_reconstruction/03_reconstruction_animation.gif",
+      "id": "6e19c095bdf2e376871e",
+      "digest": "421a16099e79da0c58cdc09fe5885ca2b84e696b4bb738bf77c1988040ba6da1",
+      "width": 972,
+      "height": 464,
+      "frames": 26
+    },
+    {
+      "path": "outputs/07_cut_vs_dct/01_direct_crop_or_dct.png",
+      "id": "e0ee5cd944b109ebd73c",
+      "digest": "141805069366bfe427983f55a3754dc8b4ef9eb7bb20af5bbd595fdbf9ee4203",
+      "width": 2079,
+      "height": 726,
+      "frames": 1
+    },
+    {
+      "path": "outputs/08_pca_and_dct/01_pca_modes.png",
+      "id": "a1f7f036d95eb72ce98a",
+      "digest": "e573fa1e4f2e1d88ba395e15d9bf335b0782b98dcc26a585ce0fa9954d82e7b5",
+      "width": 2128,
+      "height": 1311,
+      "frames": 1
+    },
+    {
+      "path": "outputs/08_pca_and_dct/07_pca_modes.png",
+      "id": "11cd430dedf836ed8560",
+      "digest": "7f601df409046774314a27301f3a7e537978231afc2d79a3f5a58743f81fd9e8",
+      "width": 2128,
+      "height": 1749,
+      "frames": 1
+    },
+    {
+      "path": "outputs/08_pca_and_dct/08_similarity.png",
+      "id": "bd7bc6d857cdf0484b0e",
+      "digest": "1d5b8852417c756818d5ac47e3e311f7023a4f7afa156be981e2cbe4daa1289b",
+      "width": 1914,
+      "height": 899,
+      "frames": 1
+    },
+    {
+      "path": "outputs/08_pca_and_dct/09_cumulative_variance.png",
+      "id": "c82b21d4b990127b6fbb",
+      "digest": "8bfbc57ea7e37c5a289e3ac935a7d651c16e1847aaf909af602915ea7ada98b7",
+      "width": 1534,
+      "height": 693,
+      "frames": 1
+    },
+    {
+      "path": "outputs/09_correlation/01_correlation_same_scale.png",
+      "id": "c18d4c956232ca4f7ed8",
+      "digest": "599612368a3e5238c21f295ab701091dc64ebd4ae1d302dd832b596965004ce0",
+      "width": 2128,
+      "height": 775,
+      "frames": 1
+    },
+    {
+      "path": "outputs/10_hmm_control/01_confusion_cv.png",
+      "id": "9207b028c1af48cae33f",
+      "digest": "cabf60b75bc4531013b601c94547fc772585ca32d95d850bb4e6f1a484fde5e5",
+      "width": 2029,
+      "height": 693,
+      "frames": 1
+    },
+    {
+      "path": "outputs/10_hmm_control/02_accuracy_parameters_time.png",
+      "id": "f906c538d20da6b3b4b3",
+      "digest": "83a5ac8b1e728c1c0c9288643c5789c498519e4641a2b392f6969e3abd9e33d0",
+      "width": 1864,
+      "height": 1171,
+      "frames": 1
+    }
+  ],
+  "sections": [
+    {
+      "stage": "01_log_mel",
+      "title": "01  Log-Mel đầu vào",
+      "x": 80,
+      "y": 80,
+      "image_count": 1
+    },
+    {
+      "stage": "02_cosine_bases",
+      "title": "02  26 hàm cosine",
+      "x": 1565,
+      "y": 80,
+      "image_count": 4
+    },
+    {
+      "stage": "03_coefficients",
+      "title": "03  Tính hệ số DCT",
+      "x": 3050,
+      "y": 80,
+      "image_count": 5
+    },
+    {
+      "stage": "04_matrix",
+      "title": "04  Ma trận DCT",
+      "x": 4535,
+      "y": 80,
+      "image_count": 1
+    },
+    {
+      "stage": "05_idct_components",
+      "title": "05  Đóng góp từng hệ số",
+      "x": 6020,
+      "y": 80,
+      "image_count": 5
+    },
+    {
+      "stage": "06_reconstruction",
+      "title": "06  Tái tạo 1–26 hệ số",
+      "x": 80,
+      "y": 2167.3881673881674,
+      "image_count": 3
+    },
+    {
+      "stage": "07_cut_vs_dct",
+      "title": "07  Cắt Log-Mel và DCT",
+      "x": 1565,
+      "y": 2167.3881673881674,
+      "image_count": 1
+    },
+    {
+      "stage": "08_pca_and_dct",
+      "title": "08  PCA và DCT",
+      "x": 3050,
+      "y": 2167.3881673881674,
+      "image_count": 4
+    },
+    {
+      "stage": "09_correlation",
+      "title": "09  Tương quan trên Train",
+      "x": 4535,
+      "y": 2167.3881673881674,
+      "image_count": 1
+    },
+    {
+      "stage": "10_hmm_control",
+      "title": "10  Đối chứng HMM",
+      "x": 6020,
+      "y": 2167.3881673881674,
+      "image_count": 2
+    }
+  ]
+}

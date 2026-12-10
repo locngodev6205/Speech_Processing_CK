@@ -1,0 +1,27 @@
+﻿file,true,model_1,pred_1,model_2,pred_2,change
+34MQP/u.wav,u,A,u,B,i,đúng → sai
+35MMQ/i.wav,i,A,u,B,i,sai → đúng
+36MAQ/o.wav,o,A,o,B,a,đúng → sai
+36MAQ/u.wav,u,A,u,B,o,đúng → sai
+39MTS/e.wav,e,A,e,B,a,đúng → sai
+42FQT/i.wav,i,A,u,B,i,sai → đúng
+34MQP/e.wav,e,B,e,C1,a,đúng → sai
+34MQP/u.wav,u,B,i,C1,u,sai → đúng
+35MMQ/a.wav,a,B,o,C1,e,sai → sai
+36MAQ/o.wav,o,B,a,C1,o,sai → đúng
+36MAQ/u.wav,u,B,o,C1,u,sai → đúng
+39MTS/i.wav,i,B,u,C1,i,sai → đúng
+33MHP/o.wav,o,C1,o,C2,a,đúng → sai
+34MQP/e.wav,e,C1,a,C2,e,sai → đúng
+35MMQ/a.wav,a,C1,e,C2,o,sai → sai
+35MMQ/e.wav,e,C1,e,C2,o,đúng → sai
+36MAQ/o.wav,o,C1,o,C2,a,đúng → sai
+36MAQ/u.wav,u,C1,u,C2,i,đúng → sai
+39MTS/e.wav,e,C1,a,C2,o,sai → sai
+42FQT/i.wav,i,C1,i,C2,u,đúng → sai
+35MMQ/e.wav,e,C2,o,C3,e,sai → đúng
+36MAQ/u.wav,u,C2,i,C3,u,sai → đúng
+42FQT/e.wav,e,C2,o,C3,e,sai → đúng
+34MQP/e.wav,e,A,e,D,a,đúng → sai
+39MTS/e.wav,e,A,e,D,a,đúng → sai
+39MTS/i.wav,i,A,u,D,i,sai → đúng

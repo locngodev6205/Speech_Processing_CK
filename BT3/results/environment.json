@@ -1,0 +1,17 @@
+{
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "librosa": "0.11.0",
+    "hmmlearn": "0.3.3",
+    "scikit-learn": "1.5.2",
+    "matplotlib": "3.11.2",
+    "Pillow": "12.3.0",
+    "nbclient": "0.10.2",
+    "ipykernel": "6.29.5"
+  },
+  "fit_workers": 6,
+  "OPENBLAS_NUM_THREADS": 1,
+  "OMP_NUM_THREADS": 1
+}

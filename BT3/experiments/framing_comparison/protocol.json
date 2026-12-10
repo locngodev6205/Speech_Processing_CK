@@ -1,0 +1,40 @@
+{
+  "sample_rate": 16000,
+  "nfft": 512,
+  "folds": 7,
+  "seed": 20261209,
+  "delta_half_width": 2,
+  "baseline": {
+    "frame_size_ms": 10,
+    "frame_shift_ms": 2.5
+  },
+  "official": {
+    "frame_size_ms": 25,
+    "frame_shift_ms": 10
+  },
+  "fixed": [
+    "M13_S3_G1",
+    "M26_S3_G1",
+    "M39_S3_G1",
+    "M13_S4_G1"
+  ],
+  "grid": {
+    "dimensions": [
+      13,
+      26,
+      39
+    ],
+    "states": [
+      3,
+      4,
+      5
+    ],
+    "mixtures": [
+      1,
+      2,
+      3
+    ]
+  },
+  "selection_data": "Train",
+  "test_previously_used": true
+}

@@ -1,0 +1,3 @@
+﻿variant,cv_mean,cv_std,cv_correct,cv_total,test_accuracy,test_correct,test_total,converged_cv_models,max_iter_cv_models,decreased_cv_models,warning_cv_models
+Power,0.8857142857142859,0.04403152859263553,124,140,0.9285714285714286,65,70,28,0,7,0
+Magnitude,0.892857142857143,0.04948716593053933,125,140,0.9285714285714286,65,70,25,0,10,0

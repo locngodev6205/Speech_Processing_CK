@@ -1,0 +1,22 @@
+{
+  "notebooks_passed": [
+    "00_baseline_bt1.ipynb",
+    "01_fft_to_mfcc.ipynb",
+    "02_mean_to_hmm.ipynb",
+    "03_euclidean_to_log_likelihood.ipynb",
+    "04_delta_features.ipynb",
+    "05_hyperparameter_tuning.ipynb",
+    "06_final_test.ipynb",
+    "07_summary.ipynb"
+  ],
+  "notebooks_clean_workspace": true,
+  "train_lock_identical": true,
+  "validation_predictions_identical": true,
+  "test_predictions_identical": true,
+  "test_confusion_identical": true,
+  "bt1_baseline_predictions_match_at_all_nfft": true,
+  "bt1_source_and_repo_files_unchanged": 312,
+  "excalidraw_opened_in_isolated_obsidian_vault": true,
+  "excalidraw_images": 58,
+  "excalidraw_images_missing": 0
+}

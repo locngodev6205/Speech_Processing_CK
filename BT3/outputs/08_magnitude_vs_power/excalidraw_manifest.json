@@ -1,0 +1,62 @@
+{
+  "element_ids": [
+    "d5aef8f5c8066191e1fa",
+    "fd01800106198ed0f609",
+    "f120fd47f52669e5035d",
+    "b9ace5af57197836cc4d",
+    "0af4289649dc7e5a7cb6",
+    "7e82ceced4898a6f5a37",
+    "47029e4dc0909aefa6eb",
+    "74525a2797eb2cdbab15",
+    "2f2b4bf66dabda1fcb56",
+    "14026402fb48785d06bd"
+  ],
+  "images": [
+    {
+      "path": "outputs/08_magnitude_vs_power/01_same_frame.png",
+      "sha256": "0dca1dabfe74a83ea9e6408cb7f0768f003081a9c644bf0da8cd65bece33677f",
+      "element_id": "fd01800106198ed0f609"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/02_spectra.png",
+      "sha256": "090d1411c7bcc32e04f3eddc564cd3fb4e12db8442a4dccd4dab3fb5554d4527",
+      "element_id": "f120fd47f52669e5035d"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/03_shared_bank.png",
+      "sha256": "d5ef84b11cb5b86146a6263640382d3b0e3922daa6e9c419f07af0206483124e",
+      "element_id": "b9ace5af57197836cc4d"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/04_filter_outputs.png",
+      "sha256": "6cb35d6952210e980d1c25280d79aedd77265c084f4872ea1c03fc35f702f6c5",
+      "element_id": "0af4289649dc7e5a7cb6"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/05_log_mel.png",
+      "sha256": "1ff3e340c8cf6bd6cbce76c2c0cfdf251a2f5c7e758e7bbcbadc04cf4f4edeed",
+      "element_id": "7e82ceced4898a6f5a37"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/06_mfcc_vectors.png",
+      "sha256": "981417075424fdc7c9ac47a9d802eca8ba44b9634673f797f9ef303505b732a0",
+      "element_id": "47029e4dc0909aefa6eb"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/07_accuracy.png",
+      "sha256": "09098a348dfe85d7b5feb7e731fa335aaf5d367443a8963917bc9184244214f9",
+      "element_id": "74525a2797eb2cdbab15"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/08_cv_confusion.png",
+      "sha256": "1583e646aaba2c815eb140ab64c93f67963306e7dbfda145431b7850199eb2e2",
+      "element_id": "2f2b4bf66dabda1fcb56"
+    },
+    {
+      "path": "outputs/08_magnitude_vs_power/09_test_confusion.png",
+      "sha256": "b16522d990fdf95a100d80907e11f99ce4fa852824061f8d86a5e43b5e90da66",
+      "element_id": "14026402fb48785d06bd"
+    }
+  ],
+  "preserved_elements": 126
+}

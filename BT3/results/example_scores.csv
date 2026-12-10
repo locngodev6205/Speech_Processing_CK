@@ -1,0 +1,3 @@
+﻿experiment,file,speaker,true,predicted,result,score_type,score_a,score_e,score_i,score_o,score_u
+B,32MTP/a.wav,32MTP,a,a,Đúng,euclidean_distance,31.64355215791156,38.22535864046161,57.88594825505752,51.861148169482355,90.1836097742409
+C1,32MTP/a.wav,32MTP,a,a,Đúng,log_likelihood,-1638.1284159744453,-1826.553852429283,-2148.6413034303127,-1818.1757117812906,-2378.6371704781996

@@ -1,0 +1,112 @@
+{
+  "C1": {
+    "a": [
+      "decrease",
+      ""
+    ],
+    "e": [
+      "converged",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "decrease",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  },
+  "C2": {
+    "a": [
+      "decrease",
+      ""
+    ],
+    "e": [
+      "decrease",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "converged",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  },
+  "C3": {
+    "a": [
+      "decrease",
+      ""
+    ],
+    "e": [
+      "decrease",
+      ""
+    ],
+    "i": [
+      "decrease",
+      ""
+    ],
+    "o": [
+      "converged",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  },
+  "D": {
+    "a": [
+      "converged",
+      ""
+    ],
+    "e": [
+      "converged",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "converged",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  },
+  "D_fixed": {
+    "a": [
+      "converged",
+      ""
+    ],
+    "e": [
+      "decrease",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "decrease",
+      ""
+    ],
+    "u": [
+      "decrease",
+      ""
+    ]
+  }
+}

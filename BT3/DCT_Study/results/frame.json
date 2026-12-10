@@ -1,0 +1,10 @@
+{
+  "wav": "01MDA/a.wav",
+  "index_1_based": 11,
+  "start_ms": 515.0,
+  "length_ms": 10.0,
+  "n_frames": 21,
+  "spectrum": "abs(rFFT)**2/512",
+  "dct_type": 2,
+  "norm": "ortho"
+}

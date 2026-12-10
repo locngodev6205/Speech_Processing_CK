@@ -1,0 +1,22 @@
+﻿feature,fold,accuracy,fit_ms,score_ms,a,e,i,o,u
+Log-Mel 26,1,1.0,1231.173091000528,74.78665900271153,converged,decrease,converged,decrease,converged
+Log-Mel 26,2,0.85,1730.373280999629,108.73545100184856,converged,converged,converged,converged,converged
+Log-Mel 26,3,0.9,1309.374229000241,61.23212799866451,converged,converged,converged,converged,converged
+Log-Mel 26,4,0.95,1597.312697002053,65.65480800054502,decrease,converged,converged,converged,converged
+Log-Mel 26,5,0.95,1035.070674999588,75.834120001673,converged,converged,converged,decrease,converged
+Log-Mel 26,6,0.9,1252.4721089976083,67.03690300128073,converged,converged,converged,converged,converged
+Log-Mel 26,7,0.9,1314.5599460003723,58.54585699853487,decrease,converged,converged,converged,converged
+DCT 26,1,0.95,1052.533874000801,62.51489300120738,converged,converged,converged,converged,converged
+DCT 26,2,0.85,1478.0550800023775,73.26856200234033,converged,converged,converged,converged,converged
+DCT 26,3,0.9,1024.5274379994953,62.77578100343817,converged,converged,converged,converged,converged
+DCT 26,4,0.9,1247.8894600026251,223.38852800021414,converged,converged,converged,converged,converged
+DCT 26,5,0.85,1486.3206779991742,67.17814199873828,decrease,converged,decrease,converged,decrease
+DCT 26,6,0.9,1597.3561239989067,69.44359399858513,decrease,converged,converged,converged,converged
+DCT 26,7,1.0,1475.719472997298,68.07577700237744,converged,decrease,converged,converged,converged
+MFCC 13,1,0.95,1030.343811999046,67.70392999897012,converged,converged,converged,decrease,converged
+MFCC 13,2,0.9,1687.055614998826,67.61012599963578,decrease,decrease,converged,converged,converged
+MFCC 13,3,0.85,1628.7262989972078,65.80030400073156,converged,converged,converged,converged,converged
+MFCC 13,4,0.8,2253.1888430021354,78.7362530027167,decrease,converged,converged,decrease,converged
+MFCC 13,5,0.9,1367.8935269999783,79.25783100290573,decrease,converged,converged,converged,converged
+MFCC 13,6,0.9,1460.354211001686,68.5824579995824,decrease,converged,converged,converged,converged
+MFCC 13,7,0.9,1445.0013719979324,75.84986000074423,converged,converged,converged,converged,converged

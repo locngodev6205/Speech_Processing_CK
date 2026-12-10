@@ -1,0 +1,72 @@
+{
+  "a": {
+    "status": "converged",
+    "iterations": 10,
+    "last_monitored_delta": 0.03946051077946322,
+    "final_scored_likelihood": -41515.684419634395,
+    "parameter_max_abs_diff": {
+      "means": 0.0,
+      "covars": 0.0,
+      "transmat": 0.0,
+      "weights": 0.0,
+      "startprob": 0.0
+    },
+    "history_max_abs_diff": 0.0
+  },
+  "e": {
+    "status": "converged",
+    "iterations": 9,
+    "last_monitored_delta": 0.0005339045892469585,
+    "final_scored_likelihood": -41413.652807633385,
+    "parameter_max_abs_diff": {
+      "means": 0.0,
+      "covars": 0.0,
+      "transmat": 0.0,
+      "weights": 0.0,
+      "startprob": 0.0
+    },
+    "history_max_abs_diff": 0.0
+  },
+  "i": {
+    "status": "decrease",
+    "iterations": 8,
+    "last_monitored_delta": -1.3508171832654625e-05,
+    "final_scored_likelihood": -39703.81941722897,
+    "parameter_max_abs_diff": {
+      "means": 0.0,
+      "covars": 0.0,
+      "transmat": 0.0,
+      "weights": 0.0,
+      "startprob": 0.0
+    },
+    "history_max_abs_diff": 0.0
+  },
+  "o": {
+    "status": "converged",
+    "iterations": 11,
+    "last_monitored_delta": 0.024450551965855993,
+    "final_scored_likelihood": -41710.48222736805,
+    "parameter_max_abs_diff": {
+      "means": 0.0,
+      "covars": 0.0,
+      "transmat": 0.0,
+      "weights": 0.0,
+      "startprob": 0.0
+    },
+    "history_max_abs_diff": 0.0
+  },
+  "u": {
+    "status": "decrease",
+    "iterations": 11,
+    "last_monitored_delta": -0.0020953386410837993,
+    "final_scored_likelihood": -34957.001846174964,
+    "parameter_max_abs_diff": {
+      "means": 0.0,
+      "covars": 0.0,
+      "transmat": 0.0,
+      "weights": 0.0,
+      "startprob": 0.0
+    },
+    "history_max_abs_diff": 0.0
+  }
+}

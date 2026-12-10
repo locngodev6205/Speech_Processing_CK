@@ -1,0 +1,46 @@
+{
+  "Power": {
+    "a": [
+      "converged",
+      ""
+    ],
+    "e": [
+      "converged",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "converged",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  },
+  "Magnitude": {
+    "a": [
+      "decrease",
+      ""
+    ],
+    "e": [
+      "converged",
+      ""
+    ],
+    "i": [
+      "converged",
+      ""
+    ],
+    "o": [
+      "converged",
+      ""
+    ],
+    "u": [
+      "converged",
+      ""
+    ]
+  }
+}
