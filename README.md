@@ -39,3 +39,13 @@ Lệnh đánh giá học mẫu từ `NguyenAmHuanLuyen-16k`, sau đó chấm `Ng
 | [Ma trận BT1](results/confusion_fft.png) và [ma trận BT2](results/confusion_kmeans.png) | Hình 5×5 của các cấu hình có accuracy cao nhất |
 
 Bản kết quả kèm repo được chạy với Python 3.11.9, NumPy 2.4.6, SciPy 1.17.1, librosa 0.11.0, scikit-learn 1.9.1 và Matplotlib 3.11.2.
+
+## Thực nghiệm cải tiến và bàn giao
+
+Hiếu có thể ghép [phần BT1](results/experiments_bt12/BT1_CHO_HIEU.md) và [phần BT2](results/experiments_bt12/BT2_CHO_HIEU.md) vào báo cáo. [Tài liệu vấn đáp cho Khoa](results/experiments_bt12/GIAI_THICH_CHO_KHOA.md) đi từ một WAV qua từng phép thay đổi, chỉ ra các ca tiến bộ, thoái lui và cách đọc mã ở từng commit.
+
+Từ thư mục gốc, chạy lại toàn bộ vào thư mục tạm và đối chiếu với bản lưu bằng lệnh sau.
+
+```cmd
+python -B -m experiments.reproduce
+```
