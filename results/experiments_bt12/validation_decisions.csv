@@ -1,0 +1,10 @@
+﻿family,config,variant,base_correct,trial_correct,total,gain_pp,folds_up,fold_deltas,eligible,primary,fixed,lost,u_to_i,i_to_u
+fft,fft_512,rms,97,121,140,17.1429,4,7 5 6 6,True,True,28,4,3,5
+fft,fft_1024,rms,97,121,140,17.1429,4,7 5 6 6,True,False,28,4,3,5
+fft,fft_2048,rms,97,121,140,17.1429,4,7 5 6 6,True,False,28,4,3,5
+fft,fft_512,logfft,97,93,140,-2.8571,2,-3 2 -7 4,False,True,25,29,2,5
+mfcc,mfcc_baseline,rms,106,124,140,12.8571,3,5 3 11 -1,True,True,24,6,1,1
+mfcc,mfcc_baseline,scaled,106,126,140,14.2857,3,5 3 14 -2,True,True,28,8,2,1
+kmeans,kmeans_2,rms,117,124,140,5.0,3,1 -2 3 5,True,True,13,6,0,2
+kmeans,kmeans_2,scaled,117,119,140,1.4286,1,-2 -1 0 5,False,True,14,12,0,1
+appendix,mfcc_baseline,power,106,118,140,8.5714,4,1 3 7 1,True,True,12,0,2,5

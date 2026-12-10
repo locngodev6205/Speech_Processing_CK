@@ -1,0 +1,18 @@
+{
+  "fft": {
+    "config": "fft_512",
+    "variant": "rms"
+  },
+  "mfcc": {
+    "config": "mfcc_baseline",
+    "variant": "scaled"
+  },
+  "kmeans": {
+    "config": "kmeans_2",
+    "variant": "rms"
+  },
+  "appendix": {
+    "config": "mfcc_baseline",
+    "variant": "power"
+  }
+}
