@@ -23,3 +23,5 @@ Trong ma trận test gốc, hàng là nhãn thật, cột là dự đoán. Âm /
 Với test `32MTP/u.wav`, khoảng cách gốc tới /i/ là 10,29 và tới /u/ là 10,39 nên FFT chọn /i/. Sau chuẩn hóa và học lại mẫu, hai khoảng cách là 9,27 và 9,08 nên kết quả đổi sang /u/. Các khoảng cách chỉ so trực tiếp trong cùng cấu hình. [Số đo đầy đủ](final/trace_32MTP_u.json)
 
 **Phạm vi kết luận.** Bốn fold cố định đều giữ toàn bộ WAV của mỗi người ở cùng phía. Mỗi lần học bằng 21 người và chấm 7 người. Kết quả test gốc và một lượt RMS thăm dò đã từng được xem. Điểm test cuối mô tả bộ 14 người này. Để xác nhận khả năng khái quát cần thu thêm người nói độc lập.
+
+**Demo trong 20 giây.** Mở [slide FFT và RMS](demo_fft_rms.pptx) bằng PowerPoint và nhấn F5. Hỏi “Nếu chỉ nhìn 08MLD/u.wav, em sẽ chọn phương pháp nào?” Bấm một lần để hiện điểm trên cả 140 WAV. Chốt bằng số file sửa đúng và số file sai thêm của từng phương pháp. Nếu thầy hỏi về vạch phân đoạn ở đầu bản thu, mở [hình 04MHB/i.wav](audit/04MHB_i.png) và chỉ vào vùng ⅓ giữa.
