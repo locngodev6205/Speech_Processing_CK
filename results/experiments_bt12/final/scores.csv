@@ -1,0 +1,5 @@
+﻿family,config,variant,total,original,selected,fixed,lost
+fft,fft_512,rms,70,56,62,8,2
+mfcc,mfcc_baseline,scaled,70,57,68,11,0
+kmeans,kmeans_2,rms,70,63,65,4,2
+appendix,mfcc_baseline,power,70,57,61,5,1
