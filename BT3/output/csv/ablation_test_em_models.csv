@@ -1,0 +1,11 @@
+﻿method,label,stop,updates,accepted_ll,rejected_ll,error
+Baseline,a,tolerance,6,-9325.425592833417,,
+Baseline,e,tolerance,5,-8868.04577936407,,
+Baseline,i,tolerance,8,-8225.726718492,,
+Baseline,o,tolerance,6,-9516.90351614292,,
+Baseline,u,tolerance,10,-8068.241104979745,,
+PA2,a,tolerance,3,-32604.647472678873,,
+PA2,e,tolerance,3,-31617.60657869826,,
+PA2,i,tolerance,5,-29324.066511659887,,
+PA2,o,tolerance,4,-33083.3973122539,,
+PA2,u,tolerance,5,-27727.597910260578,,

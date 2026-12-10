@@ -1,0 +1,3 @@
+﻿method,count,min,median,max,end_S1,end_S2,end_S3,viterbi_hmm_scope
+Baseline,140,5,10.0,34,54,49,37,predicted_label_per_method
+PA2,140,18,34.0,107,0,1,139,predicted_label_per_method

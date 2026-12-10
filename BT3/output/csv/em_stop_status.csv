@@ -1,0 +1,6 @@
+﻿label,iterations,reason,finite,final_ll
+a,3,tolerance,True,-32604.647472678873
+e,3,tolerance,True,-31617.60657869826
+i,5,tolerance,True,-29324.066511659887
+o,4,tolerance,True,-33083.3973122539
+u,5,tolerance,True,-27727.597910260578

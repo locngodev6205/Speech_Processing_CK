@@ -1,0 +1,6 @@
+﻿fold,fit_speakers,val_speakers,fit_wav,val_wav,fit_ids,val_ids,overlap,threshold_db
+1,22,6,110,30,02fva 03mab 04mhb 05mvb 07ftc 08mld 09mpd 10msd 12ftd 14fhh 15mmh 16fth 18mnk 19mxk 20mvk 21mtl 23mtl 24ftl 25mlm 27mcm 29mhn 30ftn,01mda 06ftb 11mvd 17mth 22mhl 28mvn,0,-16.14607778922381
+2,22,6,110,30,01mda 03mab 04mhb 05mvb 06ftb 08mld 09mpd 10msd 11mvd 14fhh 15mmh 16fth 17mth 19mxk 20mvk 21mtl 22mhl 24ftl 25mlm 27mcm 28mvn 30ftn,02fva 07ftc 12ftd 18mnk 23mtl 29mhn,0,-16.01838160412778
+3,22,6,110,30,01mda 02fva 04mhb 05mvb 06ftb 07ftc 09mpd 10msd 11mvd 12ftd 15mmh 16fth 17mth 18mnk 20mvk 21mtl 22mhl 23mtl 25mlm 27mcm 28mvn 29mhn,03mab 08mld 14fhh 19mxk 24ftl 30ftn,0,-15.57538926706889
+4,23,5,115,25,01mda 02fva 03mab 05mvb 06ftb 07ftc 08mld 10msd 11mvd 12ftd 14fhh 16fth 17mth 18mnk 19mxk 21mtl 22mhl 23mtl 24ftl 27mcm 28mvn 29mhn 30ftn,04mhb 09mpd 15mmh 20mvk 25mlm,0,-16.14607778922381
+5,23,5,115,25,01mda 02fva 03mab 04mhb 06ftb 07ftc 08mld 09mpd 11mvd 12ftd 14fhh 15mmh 17mth 18mnk 19mxk 20mvk 22mhl 23mtl 24ftl 25mlm 28mvn 29mhn 30ftn,05mvb 10msd 16fth 21mtl 27mcm,0,-16.52307329188332

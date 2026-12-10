@@ -1,0 +1,2 @@
+﻿dim,nStates,nMixes,correct,total,wrong,errors,folds,accuracy_pct,selected
+26,3,1,120,140,20,0,5,85.71428571428571,True
