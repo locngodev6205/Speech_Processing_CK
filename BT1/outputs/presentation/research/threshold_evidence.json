@@ -1,0 +1,31 @@
+{
+  "librosa_default_mono_whole_clip": 140,
+  "threshold_relative_to_peaks_db_min_median_max": [
+    -19.31266767636002,
+    -13.065478228987065,
+    -7.410762141780061
+  ],
+  "frames": [
+    894,
+    218
+  ],
+  "pass_fraction": [
+    0.0,
+    0.8944954128440367
+  ],
+  "percentiles_db_from_threshold": [
+    [
+      -29.546610977254147,
+      -21.898751466398863,
+      -16.11968152507798
+    ],
+    [
+      -0.6725459667638168,
+      9.217238080079504,
+      13.095969200063891
+    ]
+  ],
+  "rabiner_first_100ms_conflict": [
+    "04MHB/e.wav"
+  ]
+}

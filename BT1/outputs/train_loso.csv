@@ -1,0 +1,7 @@
+﻿variant,correct_512,correct_1024,correct_2048,total,padded_files
+baseline,126,126,126,140,0
+chi_doi_phan_doan,128,128,128,140,0
+lab,128,128,128,140,0
+lab_khong_rms,97,97,97,140,0
+lab_khong_hamming_fft,123,123,123,140,0
+lab_khong_dc,128,128,128,140,0

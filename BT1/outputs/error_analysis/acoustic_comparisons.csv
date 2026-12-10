@@ -1,0 +1,37 @@
+﻿file,role,split,wav,label,prediction,path,f0,f1,f2
+35MMQ/a.wav,WAV sai,Test,35MMQ/a.wav,a,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/35MMQ/a.wav,111.72218553635611,777.5487263505686,1211.337214784157
+35MMQ/a.wav,Cùng người nói,Test,35MMQ/o.wav,o,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/35MMQ/o.wav,110.28879119893008,700.2947372382849,1060.7547682135933
+35MMQ/a.wav,Test đúng – nhãn thật,Test,32MTP/a.wav,a,a,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/32MTP/a.wav,123.89048958776134,848.8762880398782,1386.7856304117067
+35MMQ/a.wav,Test đúng – nhãn dự đoán,Test,43MNT/o.wav,o,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/43MNT/o.wav,117.94520151897316,758.9294670131571,1112.2303307116624
+35MMQ/a.wav,Train gần nhất – nhãn thật,Train,27MCM/a.wav,a,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/27MCM/a.wav,109.36123036166491,792.8922746203971,1336.530132341909
+35MMQ/a.wav,Train gần nhất – nhãn dự đoán,Train,15MMH/o.wav,o,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/15MMH/o.wav,110.9948987805638,740.1838875400233,1125.699719807572
+42FQT/e.wav,WAV sai,Test,42FQT/e.wav,e,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/42FQT/e.wav,246.3681014887808,,
+42FQT/e.wav,Cùng người nói,Test,42FQT/o.wav,o,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/42FQT/o.wav,236.43993807959973,867.0937201529714,1174.3412327764784
+42FQT/e.wav,Test đúng – nhãn thật,Test,39MTS/e.wav,e,e,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/39MTS/e.wav,139.80875495539908,796.1194067877229,
+42FQT/e.wav,Test đúng – nhãn dự đoán,Test,43MNT/o.wav,o,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/43MNT/o.wav,117.94520151897316,758.9294670131571,1112.2303307116624
+42FQT/e.wav,Train gần nhất – nhãn thật,Train,16FTH/e.wav,e,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/16FTH/e.wav,247.0289268661894,,
+42FQT/e.wav,Train gần nhất – nhãn dự đoán,Train,27MCM/o.wav,o,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/27MCM/o.wav,113.50166562846476,720.7033042053741,940.7570237865043
+35MMQ/i.wav,WAV sai,Test,35MMQ/i.wav,i,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/35MMQ/i.wav,111.93204408705463,,
+35MMQ/i.wav,Cùng người nói,Test,35MMQ/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/35MMQ/u.wav,115.14005395135183,467.1650296592202,838.3157386374537
+35MMQ/i.wav,Test đúng – nhãn thật,Test,33MHP/i.wav,i,i,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/33MHP/i.wav,117.86721011894608,514.4844169323642,2136.5541140240653
+35MMQ/i.wav,Test đúng – nhãn dự đoán,Test,39MTS/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/39MTS/u.wav,148.44848218235506,461.37692237657444,885.3995826323942
+35MMQ/i.wav,Train gần nhất – nhãn thật,Train,15MMH/i.wav,i,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/15MMH/i.wav,112.52522452584523,,
+35MMQ/i.wav,Train gần nhất – nhãn dự đoán,Train,15MMH/u.wav,u,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/15MMH/u.wav,111.9065304234177,,
+39MTS/i.wav,WAV sai,Test,39MTS/i.wav,i,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/39MTS/i.wav,142.87457511595855,,
+39MTS/i.wav,Cùng người nói,Test,39MTS/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/39MTS/u.wav,148.44848218235506,461.37692237657444,885.3995826323942
+39MTS/i.wav,Test đúng – nhãn thật,Test,37MDS/i.wav,i,i,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/37MDS/i.wav,121.86730382707772,431.4408178818142,
+39MTS/i.wav,Test đúng – nhãn dự đoán,Test,35MMQ/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/35MMQ/u.wav,115.14005395135183,467.1650296592202,838.3157386374537
+39MTS/i.wav,Train gần nhất – nhãn thật,Train,15MMH/i.wav,i,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/15MMH/i.wav,112.52522452584523,,
+39MTS/i.wav,Train gần nhất – nhãn dự đoán,Train,11MVD/u.wav,u,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/11MVD/u.wav,,452.157080355091,863.6578439285547
+42FQT/i.wav,WAV sai,Test,42FQT/i.wav,i,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/42FQT/i.wav,252.2540057365089,,
+42FQT/i.wav,Cùng người nói,Test,42FQT/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/42FQT/u.wav,250.2120539421038,530.3545272572311,869.5862793967199
+42FQT/i.wav,Test đúng – nhãn thật,Test,33MHP/i.wav,i,i,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/33MHP/i.wav,117.86721011894608,514.4844169323642,2136.5541140240653
+42FQT/i.wav,Test đúng – nhãn dự đoán,Test,36MAQ/u.wav,u,u,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/u.wav,124.56232568303845,,
+42FQT/i.wav,Train gần nhất – nhãn thật,Train,16FTH/i.wav,i,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/16FTH/i.wav,250.42663843758208,590.4597800047761,
+42FQT/i.wav,Train gần nhất – nhãn dự đoán,Train,02FVA/u.wav,u,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/02FVA/u.wav,241.35017663232492,523.8725280202721,919.887005284737
+34MQP/o.wav,WAV sai,Test,34MQP/o.wav,o,a,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/34MQP/o.wav,106.98605106567928,874.7098849267818,1265.4589355328176
+34MQP/o.wav,Cùng người nói,Test,34MQP/a.wav,a,a,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/34MQP/a.wav,109.38769124693454,,1537.6519311269044
+34MQP/o.wav,Test đúng – nhãn thật,Test,36MAQ/o.wav,o,o,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/36MAQ/o.wav,119.82143892908859,,1186.0201688263523
+34MQP/o.wav,Test đúng – nhãn dự đoán,Test,32MTP/a.wav,a,a,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmKiemThu-16k/32MTP/a.wav,123.89048958776134,848.8762880398782,1386.7856304117067
+34MQP/o.wav,Train gần nhất – nhãn thật,Train,17MTH/o.wav,o,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/17MTH/o.wav,144.24878133668864,811.2465323224799,1182.007875624471
+34MQP/o.wav,Train gần nhất – nhãn dự đoán,Train,05MVB/a.wav,a,,/home/locngodev/Documents/Knowledge Lab/speech/CK/Dataset_vowels/NguyenAmHuanLuyen-16k/05MVB/a.wav,135.40172847425308,856.7874899432784,1282.4708966424128

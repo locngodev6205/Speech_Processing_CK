@@ -17,10 +17,15 @@ DATA = HERE.parent / "Dataset_vowels"
 OUTPUT = HERE / "outputs"
 SPLITS = {"Train": "NguyenAmHuanLuyen-16k", "Test": "NguyenAmKiemThu-16k"}
 LABELS = tuple("aeiou")
-FS, FRAME, HOP = 16000, 400, 160
+FS, FRAME, HOP = 16000, 160, 40
+ENDPOINT_HOP = 160
+RELATIVE_BASELINE_FRAME = 400
 FFTS = (512, 1024, 2048)
 WINDOW = np.hamming(FRAME)
-THRESHOLDS = (-20, -15, -25, -30, -35)
+ENDPOINT_FRAME = 480  # 30 ms, Time-domain lab §3, pp. 8–9.
+ENDPOINT_WINDOW = np.hamming(ENDPOINT_FRAME)
+METHOD = "lab_mean_energy"
+BASELINE_DB = -20
 BANDS = (0, 500, 1000, 2000, 4000, 8000)
 # Mốc quan sát trên waveform + spectrogram Train, làm tròn đến 10 ms.
 # Lấy đều 10 mã theo thứ tự thư mục, luân phiên a/e/i/o/u; không dùng để chọn ngưỡng.
@@ -46,7 +51,9 @@ class Recording:
 class Segment:
     x: np.ndarray
     starts: np.ndarray
-    level_db: np.ndarray
+    energy: np.ndarray
+    threshold: float
+    endpoint_frame: int
     active: np.ndarray
     bounds: tuple[int, int]
     thirds: tuple[int, int]
@@ -67,8 +74,8 @@ def load_split(root, split):
             warnings.filterwarnings("ignore", message=r"Chunk \(non-data\) not understood, skipping it.",
                                     category=wavfile.WavFileWarning)
             fs, pcm = wavfile.read(path)
-        if fs != FS or pcm.ndim != 1 or pcm.dtype != np.int16 or pcm.size < FRAME:
-            raise ValueError(f"Cần WAV 16 kHz mono PCM16, tối thiểu {FRAME} mẫu: {name}")
+        if fs != FS or pcm.ndim != 1 or pcm.dtype != np.int16 or pcm.size < ENDPOINT_FRAME:
+            raise ValueError(f"Cần WAV 16 kHz mono PCM16, tối thiểu {ENDPOINT_FRAME} mẫu: {name}")
         digest = hashlib.sha256(pcm.astype("<i2", copy=False).tobytes()).hexdigest()
         records.append(Recording(name, path.parent.name, path.stem, pcm / 32768.0, digest))
     speakers = {r.speaker for r in records}
@@ -79,20 +86,36 @@ def load_split(root, split):
     return records
 
 
-def segment(signal, threshold_db, shift_middle=0):
-    """STE trung bình, khung liên tiếp dài nhất, biên phải loại trừ."""
-    x = signal - signal.mean()
-    starts = np.arange(0, len(x) - FRAME + 1, HOP)
-    energy = np.mean(np.lib.stride_tricks.sliding_window_view(x, FRAME)[starts] ** 2,
-                     axis=1)
-    if not energy.max() > 0:
+def segment(signal, shift_middle=0, *, method=METHOD, remove_dc=True):
+    """Dải nguyên âm và khung FFT, với biên phải loại trừ."""
+    x = signal - signal.mean() if remove_dc else signal
+    if method == METHOD:
+        length = ENDPOINT_FRAME
+        starts = np.arange(0, len(x) - length + 1, ENDPOINT_HOP)
+        if not starts.size:
+            raise ValueError("Phân đoạn cần ít nhất 30 ms")
+        windows = np.lib.stride_tricks.sliding_window_view(x, length)[starts]
+        energy = np.mean((windows * ENDPOINT_WINDOW) ** 2, axis=1)
+        threshold = float(energy.mean() / 2)
+        # Lab đặt phép đo ở tâm. Gán một ô rộng một hop quanh mỗi tâm.
+        endpoint_margin = (length - ENDPOINT_HOP) // 2
+    elif method == "relative_baseline":
+        length = RELATIVE_BASELINE_FRAME
+        starts = np.arange(0, len(x) - length + 1, ENDPOINT_HOP)
+        windows = np.lib.stride_tricks.sliding_window_view(x, length)[starts]
+        energy = np.mean(windows ** 2, axis=1)
+        threshold = float(energy.max() * 10 ** (BASELINE_DB / 10))
+        endpoint_margin = 0
+    else:
+        raise ValueError(f"Phương pháp phân đoạn không hợp lệ: {method}")
+    if not threshold > 0:
         raise ValueError("WAV không có biến thiên năng lượng")
-    level_db = 10 * np.log10(np.maximum(energy / energy.max(), 1e-12))
-    active = level_db >= threshold_db
+    active = energy >= threshold
     indices = np.flatnonzero(active)
     runs = np.split(indices, np.flatnonzero(np.diff(indices) > 1) + 1)
     longest = max(runs, key=len)
-    start, end = int(starts[longest[0]]), int(starts[longest[-1]] + FRAME)
+    start = int(starts[longest[0]] + endpoint_margin)
+    end = int(starts[longest[-1]] + length - endpoint_margin)
     duration = end - start
     left, right = start + duration // 3, start + (2 * duration) // 3
     # Dịch vùng giữa chỉ dùng để đo độ nhạy trên Train.
@@ -108,25 +131,29 @@ def segment(signal, threshold_db, shift_middle=0):
         offsets = np.arange(0, len(stable) - FRAME + 1, HOP)
         frames = np.lib.stride_tricks.sliding_window_view(stable, FRAME)[offsets]
         frame_starts = left + offsets
-    return Segment(x, starts, level_db, active, (start, end), (left, right),
+    return Segment(x, starts, energy, threshold, length, active, (start, end), (left, right),
                    frame_starts, frames, missing)
 
 
 def frame_gain(seg, normalize):
-    """Một hệ số RMS cho cả file, tính trên các mẫu tham gia FFT."""
-    rms = float(np.sqrt(np.mean(seg.frames ** 2))) if normalize else 1.0
+    """RMS của đoạn giữa, mỗi mẫu được tính đúng một lần."""
+    if not normalize:
+        return 1.0
+    left, right = seg.thirds
+    source = seg.frames if normalize == "frame_weighted" else seg.x[left:right]
+    rms = float(np.sqrt(np.mean(source ** 2)))
     if rms == 0:
         raise ValueError("Vùng ổn định không có năng lượng")
     return rms
 
 
-def magnitude_frames(seg, nfft, normalize):
-    windowed = seg.frames / frame_gain(seg, normalize) * WINDOW
+def magnitude_frames(seg, nfft, normalize, window=WINDOW):
+    windowed = seg.frames / frame_gain(seg, normalize) * window
     return np.abs(np.fft.fft(windowed, n=nfft, axis=1))
 
 
-def feature(seg, nfft, normalize):
-    return magnitude_frames(seg, nfft, normalize).mean(axis=0)
+def feature(seg, nfft, normalize, window=WINDOW):
+    return magnitude_frames(seg, nfft, normalize, window).mean(axis=0)
 
 
 def centroids(features, labels):
@@ -138,8 +165,8 @@ def classify(features, prototypes):
     return np.asarray(LABELS)[np.argmin(d, axis=1)], d
 
 
-def feature_matrix(segments, nfft, normalize):
-    return np.stack([feature(seg, nfft, normalize) for seg in segments])
+def feature_matrix(segments, nfft, normalize, window=WINDOW):
+    return np.stack([feature(seg, nfft, normalize, window) for seg in segments])
 
 
 def leave_one_speaker_out(features, records, queries=None):
@@ -154,40 +181,42 @@ def leave_one_speaker_out(features, records, queries=None):
     return predictions
 
 
-def calibrate_train(train):
-    """Chọn một cấu hình chung bằng tổng đúng LOSO của cả ba NFFT."""
+def study_train(train, reference):
+    """Đối chứng từng bước bằng LOSO, với phương pháp lab đã định trước."""
     labels = np.asarray([r.label for r in train])
+    baseline = [segment(r.signal, method="relative_baseline") for r in train]
+    no_dc = [segment(r.signal, remove_dc=False) for r in train]
+    variants = (
+        ("baseline", baseline, "frame_weighted", WINDOW),
+        ("chi_doi_phan_doan", reference, "frame_weighted", WINDOW),
+        ("lab", reference, True, WINDOW),
+        ("lab_khong_rms", reference, False, WINDOW),
+        ("lab_khong_hamming_fft", reference, True, np.ones(FRAME)),
+        ("lab_khong_dc", no_dc, True, WINDOW),
+    )
     rows = []
-    for threshold in THRESHOLDS:
-        segments = [segment(r.signal, threshold) for r in train]
-        for norm in (False, True):
-            counts = {
-                str(nfft): int(np.count_nonzero(leave_one_speaker_out(
-                    feature_matrix(segments, nfft, norm), train) == labels))
-                for nfft in FFTS
-            }
-            rows.append(dict(threshold_db=threshold, rms=norm, **{
-                f"correct_{n}": counts[str(n)] for n in FFTS
-            }, total_correct=sum(counts.values()), total=len(train) * len(FFTS),
-                             padded_files=sum(s.padded > 0 for s in segments)))
-    # max giữ thứ tự ứng viên nếu hòa: -20 dB trước, bản thô trước.
-    winner = max(rows, key=lambda row: row["total_correct"])
-    return (winner["threshold_db"], winner["rms"]), rows
+    for name, segments, normalize, window in variants:
+        counts = {
+            f"correct_{nfft}": int(np.count_nonzero(leave_one_speaker_out(
+                feature_matrix(segments, nfft, normalize, window), train) == labels))
+            for nfft in FFTS
+        }
+        rows.append(dict(variant=name, **counts, total=len(train),
+                         padded_files=sum(seg.padded > 0 for seg in segments)))
+    return rows, baseline
 
 
-def train_diagnostics(train, config):
-    threshold, norm = config
+def train_diagnostics(train, reference):
     labels = np.asarray([r.label for r in train])
-    reference = [segment(r.signal, threshold) for r in train]
     perturbations = {
         "tham_chieu": reference,
-        "giua_dich_trai_20_ms": [segment(r.signal, threshold, -320) for r in train],
-        "giua_dich_phai_20_ms": [segment(r.signal, threshold, 320) for r in train],
-        "gain_x0.5": [segment(r.signal * .5, threshold) for r in train],
-        "gain_x2": [segment(r.signal * 2, threshold) for r in train],
+        "giua_dich_trai_20_ms": [segment(r.signal, -320) for r in train],
+        "giua_dich_phai_20_ms": [segment(r.signal, 320) for r in train],
+        "gain_x0.5": [segment(r.signal * .5) for r in train],
+        "gain_x2": [segment(r.signal * 2) for r in train],
     }
     result = []
-    for use_norm in dict.fromkeys((False, norm)):
+    for use_norm in (False, True):
         for nfft in FFTS:
             train_vectors = feature_matrix(reference, nfft, use_norm)
             reference_preds = leave_one_speaker_out(train_vectors, train)
@@ -206,16 +235,16 @@ def confusion_counts(true, predicted):
                      for a in LABELS])
 
 
-def evaluate(train, test, config):
-    threshold, norm = config
-    train_seg = [segment(r.signal, threshold) for r in train]
-    test_seg = [segment(r.signal, threshold) for r in test]
+def evaluate(train, test, train_seg=None):
+    if train_seg is None:
+        train_seg = [segment(r.signal) for r in train]
+    test_seg = [segment(r.signal) for r in test]
     true = np.asarray([r.label for r in test])
     train_labels = np.asarray([r.label for r in train])
     results = {}
     for nfft in FFTS:
-        train_features = feature_matrix(train_seg, nfft, norm)
-        test_features = feature_matrix(test_seg, nfft, norm)
+        train_features = feature_matrix(train_seg, nfft, True)
+        test_features = feature_matrix(test_seg, nfft, True)
         prototypes = centroids(train_features, train_labels)
         predict, distances = classify(test_features, prototypes)
         cm = confusion_counts(true, predict)
@@ -250,7 +279,7 @@ def describe(records, segments):
                 padded_files=sum(s.padded > 0 for s in segments))
 
 
-def visual_audit(train, segments):
+def visual_audit(train, segments, method=METHOD):
     rows = []
     for rec, seg in zip(train, segments):
         if rec.name not in VISUAL_BOUNDS:
@@ -258,7 +287,7 @@ def visual_audit(train, segments):
         s, e = np.asarray(seg.bounds) / FS
         vs, ve = VISUAL_BOUNDS[rec.name]
         overlap = max(0, min(e, ve) - max(s, vs))
-        rows.append(dict(file=rec.name, visual_start=vs, visual_stop=ve, ste_start=s, ste_stop=e,
+        rows.append(dict(method=method, file=rec.name, visual_start=vs, visual_stop=ve, ste_start=s, ste_stop=e,
                          onset_delta_ms=round(1000*(s-vs), 3),
                          offset_delta_ms=round(1000*(e-ve), 3),
                          iou=overlap/(max(e, ve)-min(s, vs)),
@@ -297,21 +326,28 @@ def error_cases(test, best, result):
 def run(root=DATA, output=OUTPUT):
     output.mkdir(parents=True, exist_ok=True)
     train = load_split(root, "Train")
-    config, calibration = calibrate_train(train)
-    diagnostic_rows = train_diagnostics(train, config)
+    train_seg = [segment(r.signal) for r in train]
+    calibration, baseline = study_train(train, train_seg)
+    diagnostic_rows = train_diagnostics(train, train_seg)
+    lab_row = next(row for row in calibration if row["variant"] == "lab")
+    train_nfft = max(FFTS, key=lambda n: lab_row[f"correct_{n}"])
     # Phần hiệu chỉnh đã kết thúc trước khi chương trình mở Test.
     test = load_split(root, "Test")
     shared_speakers = sorted({r.speaker for r in train} & {r.speaker for r in test})
     shared_pcm = sorted({r.pcm_sha256 for r in train} & {r.pcm_sha256 for r in test})
     if shared_speakers or shared_pcm:
         raise ValueError("Phát hiện WAV hoặc mã người nói trùng giữa Train và Test")
-    train_seg, test_seg, results = evaluate(train, test, config)
+    train_seg, test_seg, results = evaluate(train, test, train_seg)
     best = max(FFTS, key=lambda n: int(results[n]["cm"].trace()))
     cases = error_cases(test, best, results[best])
     audit = visual_audit(train, train_seg)
-    summary = {"visual_audit": audit, "train": describe(train, train_seg), "test": describe(test, test_seg),
+    old_audit = visual_audit(train, baseline, "relative_baseline")
+    summary = {"visual_audit": audit, "baseline_visual_audit": old_audit,
+               "train_loso": calibration, "train_selected_nfft": train_nfft,
+               "test_previously_observed": True, "train": describe(train, train_seg), "test": describe(test, test_seg),
                "speaker_overlap": shared_speakers, "pcm_overlap": shared_pcm,
-               "threshold_db": config[0], "rms": config[1], "best_nfft": best,
+               "endpoint_method": METHOD, "endpoint_frame": ENDPOINT_FRAME, "endpoint_hop": ENDPOINT_HOP,
+               "fft_frame": FRAME, "fft_hop": HOP, "rms": "middle_samples", "best_nfft": best,
                "error_cases": cases, "best_confusion": results[best]["cm"].tolist()}
     test_labels = np.asarray([r.label for r in test])
     train_labels = np.asarray([r.label for r in train])
@@ -344,12 +380,13 @@ def run(root=DATA, output=OUTPUT):
     write_csv(output / "train_loso.csv", calibration)
     write_csv(output / "train_sensitivity.csv", diagnostic_rows)
     if audit:
-        write_csv(output / "train_visual_audit.csv", audit)
+        write_csv(output / "train_visual_audit.csv", audit + old_audit)
     write_csv(output / "dataset.csv", [
         dict(split=split, file=r.name, speaker=r.speaker, label=r.label,
              samples=len(r.signal), seconds=len(r.signal)/FS, pcm_sha256=r.pcm_sha256,
              onset=s.bounds[0], offset_exclusive=s.bounds[1], stable_start=s.thirds[0],
              stable_stop_exclusive=s.thirds[1], frames=len(s.frames), short_pad=s.padded,
+             endpoint_threshold=s.threshold, endpoint_peak=float(s.energy.max()),
              fft_input_rms=frame_gain(s, True))
         for split, records, segments in (("Train", train, train_seg), ("Test", test, test_seg))
         for r, s in zip(records, segments)
@@ -361,7 +398,9 @@ def run(root=DATA, output=OUTPUT):
                                          encoding="utf-8")
     from figures import make_figures
     make_figures(output / "presentation", train, test, train_seg, test_seg, results,
-                 summary, calibration, diagnostic_rows, config)
+                 summary, calibration, diagnostic_rows)
+    from presentation_evidence import build
+    build(train, train_seg, output / "presentation")
     return summary
 
 
