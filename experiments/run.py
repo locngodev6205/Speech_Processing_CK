@@ -46,6 +46,10 @@ def features(path, variant, configs):
     region = find_vowel(signal, rate)
     middle = signal[region.stable_start:region.stable_stop]
     rms = float(np.sqrt(np.mean(middle**2)))
+    if variant == "rms":
+        if rms == 0:
+            raise ValueError("Zero RMS in the middle third")
+        middle = middle * (0.05 / rms)
     frames, padded = windowed_frames(middle, rate, 0, len(middle))
     values = {}
     for config in configs:
@@ -116,6 +120,9 @@ def predict(records, speakers, model, config, variant, split, fold):
 def configurations(variant, out):
     if variant == "base":
         return BASE
+    if variant == "rms":
+        k = json.loads((out / "base/k_lock.json").read_text())["k"]
+        return [*(f"fft_{n}" for n in FFT_SIZES), "mfcc_baseline", f"kmeans_{k}"]
     raise ValueError(f"Unknown variant: {variant}")
 
 
@@ -146,7 +153,7 @@ def validation(data, out, variant):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["base"])
+    parser.add_argument("stage", choices=["base", "rms"])
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
