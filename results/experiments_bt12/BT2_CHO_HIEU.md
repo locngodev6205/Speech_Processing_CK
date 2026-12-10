@@ -35,3 +35,4 @@ Hình trái chiếu các khung train và các tâm đã học lên c1–c2. Bộ
 Ở phụ lục, nhóm giữ nguyên phổ công suất Mel và DCT, thay log bằng lũy thừa 1/15 theo ý tưởng trong phương trình (19) của Kim & Stern. Tên phù hợp là **đặc trưng cepstral Mel nén lũy thừa, 13 chiều**. Thí nghiệm đánh giá đúng một khối xử lý của bài báo trên tập nguyên âm của nhóm. [Kim & Stern, 2016](https://www.cs.cmu.edu/~robust/Papers/KimStern16.pdf)
 
 Tập test 14 người đã được xem trong giai đoạn baseline và thăm dò RMS. Nhóm dùng validation tách người nói để chốt biến thể. Các chênh lệch trên test là mô tả trên bộ đã biết. Ngưỡng giữ của nhóm là tăng ít nhất 1,5 điểm phần trăm và tăng nghiêm ngặt ở ít nhất 3/4 fold. Ngưỡng này phục vụ quyết định thực nghiệm.
+Phụ lục cho phần vấn đáp so sánh hai cách khởi tạo trên cùng bốn fold. [Kết quả theo 10 seed và số WAV đổi nhãn](stability/README.md)

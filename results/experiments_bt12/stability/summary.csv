@@ -1,0 +1,5 @@
+﻿init,k,min_correct,max_correct,mean_correct,unstable_wavs
+random,2,117,118,117.2,6
+random,4,114,118,116.3,7
+k-means++,2,117,118,117.1,2
+k-means++,4,114,118,116.0,13
