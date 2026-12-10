@@ -1,0 +1,66 @@
+{
+  "baseline": "9159d76",
+  "folds": [
+    [
+      "06FTB",
+      "08MLD",
+      "18MNK",
+      "19MXK",
+      "24FTL",
+      "25MLM",
+      "30FTN"
+    ],
+    [
+      "07FTC",
+      "10MSD",
+      "11MVD",
+      "20MVK",
+      "21MTL",
+      "22MHL",
+      "27MCM"
+    ],
+    [
+      "01MDA",
+      "04MHB",
+      "12FTD",
+      "14FHH",
+      "16FTH",
+      "17MTH",
+      "23MTL"
+    ],
+    [
+      "02FVA",
+      "03MAB",
+      "05MVB",
+      "09MPD",
+      "15MMH",
+      "28MVN",
+      "29MHN"
+    ]
+  ],
+  "seed": 42,
+  "n_init": 10,
+  "minimum_gain_pp": 1.5,
+  "minimum_improved_folds": 3,
+  "primary_fft": 512,
+  "k_rule": "Highest pooled baseline validation count; ties use lowest K.",
+  "candidate_priority": {
+    "fft": [
+      "rms",
+      "logfft"
+    ],
+    "mfcc": [
+      "rms",
+      "scaled"
+    ],
+    "kmeans": [
+      "rms",
+      "scaled"
+    ],
+    "appendix": [
+      "power"
+    ]
+  },
+  "contrast": "Individual changes from original front end: RMS target 0.05; FFT log magnitude floor 1e-5 after dividing by window sum; pooled train-only coefficient scaling; Mel power exponent 1/15. Rank eligible within family by correct count, improved folds, priority. Report 1024/2048 RMS as sensitivity checks.",
+  "test": "Previously inspected; descriptive only. Freeze winners on development folds before final test."
+}

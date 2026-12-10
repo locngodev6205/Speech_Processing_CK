@@ -31,7 +31,10 @@ def extract_mfcc_sequence(
     if region == "vowel":
         start, stop = vowel.start, vowel.stop
     frames, _ = windowed_frames(signal, sample_rate, start, stop)
+    return cepstra_from_frames(frames, sample_rate)
 
+
+def cepstra_from_frames(frames: NDArray[np.float64], sample_rate: int) -> NDArray[np.float64]:
     # Compute the spectrum of each already-windowed frame, with no extra time frames.
     power = np.abs(np.fft.rfft(frames, n=N_FFT, axis=1)) ** 2
     mel_power = librosa.feature.melspectrogram(

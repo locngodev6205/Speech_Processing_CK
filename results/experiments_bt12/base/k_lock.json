@@ -1,0 +1,13 @@
+{
+  "k": 2,
+  "baseline_validation": {
+    "fft_512": 97,
+    "fft_1024": 97,
+    "fft_2048": 97,
+    "mfcc_baseline": 106,
+    "kmeans_2": 117,
+    "kmeans_3": 108,
+    "kmeans_4": 116,
+    "kmeans_5": 111
+  }
+}

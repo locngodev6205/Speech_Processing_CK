@@ -17,11 +17,12 @@ CLUSTER_COUNTS = (2, 3, 4, 5)
 SEED = 42
 
 
-def fit_centers(sequences: dict[str, list[NDArray[np.float64]]]) -> dict[int, NDArray[np.float64]]:
+def fit_centers(sequences: dict[str, list[NDArray[np.float64]]],
+                counts: tuple[int, ...] = CLUSTER_COUNTS) -> dict[int, NDArray[np.float64]]:
     """Return arrays of shape (five vowels, K centers, 13 coefficients)."""
     frames_by_vowel = {vowel: np.concatenate(sequences[vowel], axis=0) for vowel in VOWELS}
     centers_by_k = {}
-    for k in CLUSTER_COUNTS:
+    for k in counts:
         centers = []
         for vowel in VOWELS:
             model = KMeans(n_clusters=k, init="k-means++", n_init=10, max_iter=300,
