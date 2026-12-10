@@ -55,7 +55,12 @@ def features(path, variant, configs):
     for config in configs:
         if config.startswith("fft_"):
             size = int(config.split("_")[1])
-            values[config] = mean_fft(frames, size)[None, :]
+            if variant == "logfft":
+                amplitude = np.abs(np.fft.fft(frames, n=size, axis=1)) / np.hamming(frames.shape[1]).sum()
+                log_frames = 20 * np.log10(np.maximum(amplitude, 1e-5))
+                values[config] = log_frames.mean(axis=0, keepdims=True)
+            else:
+                values[config] = mean_fft(frames, size)[None, :]
     if any(not c.startswith("fft_") for c in configs):
         values["mfcc"] = cepstra_from_frames(frames, rate)
     meta = dict(start=region.start, stop=region.stop, middle_start=region.stable_start,
@@ -120,6 +125,8 @@ def predict(records, speakers, model, config, variant, split, fold):
 def configurations(variant, out):
     if variant == "base":
         return BASE
+    if variant == "logfft":
+        return ["fft_512"]
     if variant == "rms":
         k = json.loads((out / "base/k_lock.json").read_text())["k"]
         return [*(f"fft_{n}" for n in FFT_SIZES), "mfcc_baseline", f"kmeans_{k}"]
@@ -153,7 +160,7 @@ def validation(data, out, variant):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["base", "rms"])
+    parser.add_argument("stage", choices=["base", "rms", "logfft"])
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
