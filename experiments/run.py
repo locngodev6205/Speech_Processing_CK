@@ -63,7 +63,7 @@ def features(path, variant, configs):
             else:
                 values[config] = mean_fft(frames, size)[None, :]
     if any(not c.startswith("fft_") for c in configs):
-        values["mfcc"] = cepstra_from_frames(frames, rate)
+        values["mfcc"] = cepstra_from_frames(frames, rate, power_compression=variant == "power")
     meta = dict(start=region.start, stop=region.stop, middle_start=region.stable_start,
                 middle_stop=region.stable_stop, frames=len(frames), padded=padded, rms=rms)
     return values, meta
@@ -138,6 +138,8 @@ def configurations(variant, out):
         return BASE
     if variant == "logfft":
         return ["fft_512"]
+    if variant == "power":
+        return ["mfcc_baseline"]
     if variant in {"rms", "scaled"}:
         k = json.loads((out / "base/k_lock.json").read_text())["k"]
         if variant == "scaled":
@@ -195,7 +197,7 @@ def validation(data, out, variant):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["base", "rms", "logfft", "scaled"])
+    parser.add_argument("stage", choices=["base", "rms", "logfft", "scaled", "power"])
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()

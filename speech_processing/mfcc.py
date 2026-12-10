@@ -34,7 +34,8 @@ def extract_mfcc_sequence(
     return cepstra_from_frames(frames, sample_rate)
 
 
-def cepstra_from_frames(frames: NDArray[np.float64], sample_rate: int) -> NDArray[np.float64]:
+def cepstra_from_frames(frames: NDArray[np.float64], sample_rate: int, *,
+                       power_compression: bool = False) -> NDArray[np.float64]:
     # Compute the spectrum of each already-windowed frame, with no extra time frames.
     power = np.abs(np.fft.rfft(frames, n=N_FFT, axis=1)) ** 2
     mel_power = librosa.feature.melspectrogram(
@@ -47,6 +48,9 @@ def cepstra_from_frames(frames: NDArray[np.float64], sample_rate: int) -> NDArra
         htk=False,
         norm="slaney",
     )
-    log_mel = librosa.power_to_db(mel_power, ref=1.0, amin=1e-10, top_db=None)
-    mfcc = librosa.feature.mfcc(S=log_mel, n_mfcc=N_MFCC, dct_type=2, norm="ortho")
-    return mfcc.T
+    if power_compression:
+        compressed = np.maximum(mel_power, 1e-10) ** (1 / 15)
+    else:
+        compressed = librosa.power_to_db(mel_power, ref=1.0, amin=1e-10, top_db=None)
+    # With S provided, librosa applies the DCT to this matrix directly.
+    return librosa.feature.mfcc(S=compressed, n_mfcc=N_MFCC, dct_type=2, norm="ortho").T
