@@ -1,0 +1,15 @@
+{
+  "files": 260,
+  "scored": 260,
+  "labeled": 260,
+  "correct": 196,
+  "issues": [],
+  "accuracy": 0.7538461538461538,
+  "detected": 260,
+  "read_success": 260,
+  "feature_s": 2.4848100310045993,
+  "inference_s": 0.9996198949957034,
+  "model_kind": "final",
+  "unlabeled_files": [],
+  "warnings": []
+}
