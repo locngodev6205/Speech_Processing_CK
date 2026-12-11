@@ -22,7 +22,7 @@ BT1–BT3 nhận dạng năm nguyên âm /a/, /e/, /i/, /o/, /u/. BT4 nhận d�
 | **BT1** | Phân đoạn theo năng lượng ngắn hạn (STE), lấy ⅓ giữa, tính phổ FFT trung bình và so khớp Euclidean. Khảo sát FFT 512, 1024 và 2048 điểm. | FFT 512 với chuẩn hóa RMS mức 0,05. |
 | **BT2** | Rút MFCC 13 chiều, đối sánh với mẫu trung bình hoặc tâm K-means theo nguyên âm. Khảo sát K từ 2 đến 5. | Chuẩn hóa từng hệ số MFCC trong phương án một mẫu mỗi âm. |
 | **BT3** | Dùng chuỗi MFCC và đặc trưng động để học năm GMM–HMM bằng Baum–Welch. Forward chọn nhãn, Viterbi minh họa đường trạng thái. | Dò 27 cấu hình trên Baseline, chọn 26 chiều (MFCC + Δ), 3 trạng thái, 1 Gaussian/trạng thái. PA2 giữ toàn vùng sau STE thay cho ⅓ giữa. |
-| **BT4** | Dùng MFCC + Δ + ΔΔ (39 chiều). Huấn luyện 52 GMM–HMM trái sang phải với hiệp phương sai chéo bằng EM trong `hmmlearn`. Forward chọn từ, Viterbi minh họa đường trạng thái. | Giữ vùng liên tục sau STE, đệm biên 100 ms theo [kiểm tra biên trên Train](BT4/results/edge_margin_audit.csv) và chuẩn hóa RMS. Chọn 7 trạng thái, 2 Gaussian/trạng thái từ lưới 15 cấu hình. |
+| **BT4** | Dùng MFCC + Δ + ΔΔ (39 chiều). Huấn luyện 52 GMM–HMM trái sang phải với hiệp phương sai chéo bằng EM trong `hmmlearn`. Forward chọn từ, Viterbi minh họa đường trạng thái. | Giữ vùng liên tục sau STE, đệm biên 100 ms theo [kiểm tra biên trên Train](BT4/results/edge_margin_audit.csv) và chuẩn hóa RMS. Chọn 9 trạng thái, 1 Gaussian/trạng thái từ lưới mở rộng 24 cấu hình. |
 
 Ở BT1–BT2, validation dùng 4 fold theo người nói. BT3 dùng 5 fold theo người nói. Ba bài dùng chung tập Test 70 WAV của 14 người nói khác Train.
 
@@ -41,9 +41,9 @@ K = 4 đạt điểm Test cao nhất trong dải K cơ bản. K = 2 đạt đi�
 | BT4 | Kết quả | Phạm vi |
 |---|---:|---|
 | Mốc 3 trạng thái, 1 Gaussian | 732/1.040 (70,38%) | 5-fold CV theo người nói |
-| Chọn 7 trạng thái, 2 Gaussian | **864/1.040 (83,08%)** | Dự đoán ngoài fold. Mô hình cuối được fit lại trên toàn bộ 1.040 WAV Train. |
-| Mock Validation | 175/208 (84,13%) | Diễn tập trên 4 người nói của fold 1 bằng mô hình mock |
-| Test chính thức | Chưa có kết quả | Giảng viên cung cấp dữ liệu tại buổi thi |
+| S9_G1, 9 trạng thái và 1 Gaussian | **867/1.040 (83,37%)** | Dự đoán ngoài fold trên Train. Mô hình cuối được fit lại trên toàn bộ 1.040 WAV Train. |
+| Mock Validation | 179/208 (86,06%) | Diễn tập trên 4 người nói của fold 1 bằng mô hình mock |
+| Test chính thức | **196/260 (75,38%)** | 260 WAV từ 5 người nói khác Train. [Kết quả test](BT4/results/test_official/TEST_REPORT.md) |
 
 ## Dữ liệu
 
@@ -52,7 +52,7 @@ K = 4 đạt điểm Test cao nhất trong dải K cơ bản. K = 2 đạt đi�
 | Nguyên âm | Train | 28 | 5 | 140 | [NguyenAmHuanLuyen-16k](Dataset_vowels/NguyenAmHuanLuyen-16k/) |
 | Nguyên âm | Test | 14 | 5 | 70 | [NguyenAmKiemThu-16k](Dataset_vowels/NguyenAmKiemThu-16k/) |
 | Từ rời rạc | Train | 20 | 52 | 1.040 | [Drive của đề BT4](https://drive.google.com/drive/folders/1cI1Osib9oFyVJT878WEDKrw-AWsg-YIc?usp=sharing) · [manifest](BT4/results/dataset_manifest.csv) |
-| Từ rời rạc | Test chính thức | — | — | — | Thư mục Test do giảng viên cung cấp |
+| Từ rời rạc | Test chính thức | 5 | 52 | 260 | Thư mục Test do giảng viên cung cấp |
 
 WAV nguyên âm trong repo là mono PCM 16-bit, 16 kHz. Mỗi thư mục con theo người nói có đủ `a.wav`, `e.wav`, `i.wav`, `o.wav`, `u.wav`. BT4 lưu mô hình và thống kê trong Git. WAV Train A–T và `TextLabels.docx` được tải riêng khi cần huấn luyện lại.
 
@@ -142,7 +142,7 @@ Xem `TEST_REPORT.md`, `test_metrics.json`, `test_predictions.csv`, `test_scores.
 | BT1 | [FFT](BT1/fft.py) | [BT1](BT1/README.md) | [Accuracy gốc](results/accuracy.csv) · [FFT + RMS](results/experiments_bt12/final/scores.csv) · [Ma trận FFT](results/confusion_fft.png) |
 | BT2 | [MFCC](BT2/baseline.py) · [K-means](BT2/kmeans.py) | [BT2](BT2/README.md) | [Accuracy gốc](results/accuracy.csv) · [Chuẩn hóa](results/experiments_bt12/final/scores.csv) · [Ma trận K-means](results/confusion_kmeans.png) |
 | BT3 | [Notebook](BT3/BT3.ipynb) | [BT3](BT3/README.md) | [Lưới](BT3/output/csv/grid_summary.csv) · [Đối chứng](BT3/output/csv/ablation_summary.csv) · [Test](BT3/output/csv/test_paired_summary.csv) · [Hội tụ](BT3/output/picture/07_em_convergence.png) · [Ma trận](BT3/output/picture/test_paired_confusion.png) |
-| BT4 | [CLI](BT4/run.py) · [Mã lõi](BT4/src/) · [Notebook](BT4/notebooks/) | [BT4](BT4/README.md) · [Chạy tại buổi thi](BT4/QUICK_TEST.md) | [Lưới CV](BT4/results/cv_grid.csv) · [Mock](BT4/results/mock/mock_metrics.json) · [Hội tụ](BT4/outputs/04_em/em.png) · [Ma trận validation](BT4/outputs/07_validation/confusion.png) |
+| BT4 | [CLI](BT4/run.py) · [Mã lõi](BT4/src/) · [Notebook](BT4/notebooks/) | [BT4](BT4/README.md) · [Chạy tại buổi thi](BT4/QUICK_TEST.md) | [Lưới CV mở rộng](BT4/experiments/extended_states/ranking.csv) · [Mock](BT4/results/mock_cli/test_metrics.json) · [Test chính thức](BT4/results/test_official/test_metrics.json) · [Hội tụ](BT4/outputs/04_em/em.png) · [Ma trận validation](BT4/outputs/07_validation/confusion.png) |
 
 ## Tài liệu tham khảo
 
