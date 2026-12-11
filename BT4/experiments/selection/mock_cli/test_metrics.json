@@ -1,0 +1,15 @@
+{
+  "files": 208,
+  "scored": 208,
+  "labeled": 208,
+  "correct": 179,
+  "issues": [],
+  "accuracy": 0.8605769230769231,
+  "detected": 208,
+  "read_success": 208,
+  "feature_s": 3.1567288559999724,
+  "inference_s": 1.3335972589993617,
+  "model_kind": "mock_validation_fold_1",
+  "unlabeled_files": [],
+  "warnings": []
+}

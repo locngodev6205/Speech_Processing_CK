@@ -1,0 +1,11 @@
+{
+  "wavs": 1040,
+  "word_count": 52,
+  "oof_correct": 867,
+  "parameters": 36920,
+  "model_sha256": "a815ab6d255c111b57b7d17f7ac9a05ba629bd743a6e34167a647c142a20b62d",
+  "mock_examples": [
+    "E/E01.wav",
+    "J/J02.wav"
+  ]
+}

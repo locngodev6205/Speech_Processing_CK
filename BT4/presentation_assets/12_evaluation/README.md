@@ -1,0 +1,2 @@
+# Kết quả
+Tái sử dụng [confusion matrix S9_G1](../../experiments/selection/current/outputs/07_validation/confusion.svg), [accuracy theo speaker và từ](../../experiments/selection/current/outputs/07_validation/accuracy_groups.svg), [ô nhầm lớn](../../experiments/selection/current/outputs/07_validation/confusion_focus.svg). Hàng là nhãn thật, cột là dự đoán, cường độ là số WAV ngoài fold. Accuracy theo người dùng mẫu số 52, theo lớp dùng 20. Không dùng Mock hoặc Test để tính các hình này.

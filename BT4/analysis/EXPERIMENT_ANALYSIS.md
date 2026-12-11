@@ -1,5 +1,11 @@
 # Đọc và diễn giải thực nghiệm BT4
 
+<!-- extended-bt4 -->
+
+> Phiên bản bổ sung chọn **S9_G1, tối đa 45 vòng EM**, OOF **867/1.040 (83.37%)**, Mock **86.06%**. CLI mặc định nạp bundle mới. Các nhận xét ghi trước đợt bổ sung ở phần dưới mô tả baseline S7_G2 / 45. [So sánh trước/sau](../experiments/selection/README.md) · [Lưới 24 cấu hình](../experiments/extended_states/README.md) · [Giới hạn EM](../experiments/em_iteration_study/README.md) · [Speaker I](../experiments/speaker_I_analysis/ANALYSIS.md).
+
+<!-- extended-bt4 -->
+
 ## Phân đoạn và MFCC
 
 - **Kiểm kê** · Hình coverage có histogram số frame và tỷ số đỉnh STE ngoài vùng quan sát. Median là 45 frame từ mỗi WAV. Tỷ số ngoài vùng chỉ xét các cửa sổ STE nằm hoàn toàn ngoài các frame được sử dụng, giúp tìm trường hợp đáng xem. Không có nhãn mốc phát âm để đo Recall của VAD.

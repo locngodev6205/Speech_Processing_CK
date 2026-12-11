@@ -1,0 +1,21 @@
+{
+  "fit_s": 122.07137475999843,
+  "feature_s": 1.4398446519990102,
+  "selected": {
+    "states": 7,
+    "mixtures": 2,
+    "folds": 5,
+    "correct": 864,
+    "total": 1040,
+    "accuracy": 0.8307692307692308,
+    "fold_sd": 0.10123132452501428,
+    "parameters": 57460,
+    "fit_s": 494.7162062759962,
+    "infer_s": 5.432401742997172,
+    "converged": 206,
+    "nonconverged": 54
+  },
+  "train_frames": 46355,
+  "train_wavs": 1040,
+  "completed_folds": 75
+}

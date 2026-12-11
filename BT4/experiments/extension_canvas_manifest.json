@@ -1,0 +1,57 @@
+[
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/acoustics.png",
+    "sha256": "f5424be010e8a2b2ad2673d5c32ba43a4a836bdc97e08a821833ec253486ebc3"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/block_sensitivity.png",
+    "sha256": "47e1d9a71fddd85a8831cb303f0705e9e2b0617d097e2d40f7d8e872b71d434b"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/features.png",
+    "sha256": "9abbda6ca20877e22459eff59b8b99b0404bcad6ea5df6252f18b4f5f02b8b4a"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/forward.png",
+    "sha256": "1bcb22a2330b962134f2969bcbc19217f1fa5871a0172e3168db2cb23a5e82a8"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/overpredicted_parameters.png",
+    "sha256": "dabaf7f16a3d9eaa2245426a6413b866882a571371384b004c03e49647c0858f"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/segments_VC001.png",
+    "sha256": "bb7cb0fa1386c96b3ca1ef5017c119f348981fb8b612271cf214779dc20689ed"
+  },
+  {
+    "stage": "speaker_I_analysis",
+    "path": "experiments/speaker_I_analysis/figures/segments_VC051.png",
+    "sha256": "efb3bddcfa1e1dd888c268a3652b7547c25bd16c4ff5e348728504f4f168326a"
+  },
+  {
+    "stage": "extended_states",
+    "path": "experiments/extended_states/figures/extended_grid.png",
+    "sha256": "7665b958541735ab13957dfe5ab2afb20aeae3d8ac28085134a5f5f2226494f3"
+  },
+  {
+    "stage": "em_iteration_study",
+    "path": "experiments/em_iteration_study/figures/iterations.png",
+    "sha256": "93a110c0e812f47c52ff4440a8659ee22019b8503206eafeed0237c682d31d44"
+  },
+  {
+    "stage": "em_iteration_study",
+    "path": "experiments/em_iteration_study/figures/parameters.png",
+    "sha256": "a3a6e3827d9bc68c4aff897c103f0f13fe9142702d27263147ef86985ec2f58d"
+  },
+  {
+    "stage": "selection",
+    "path": "experiments/selection/figures/before_after.png",
+    "sha256": "b6d6a9e954e9f26e1825844771abd0f252752161fc3d226f75057c14d87af93a"
+  }
+]
