@@ -1,5 +1,11 @@
 # Kết quả thực nghiệm BT4
 
+<!-- extended-bt4 -->
+
+> Phiên bản bổ sung chọn **S9_G1, tối đa 45 vòng EM**, OOF **867/1.040 (83.37%)**, Mock **86.06%**. CLI mặc định nạp bundle mới. Các nhận xét ghi trước đợt bổ sung ở phần dưới mô tả baseline S7_G2 / 45. [So sánh trước/sau](../experiments/selection/README.md) · [Lưới 24 cấu hình](../experiments/extended_states/README.md) · [Giới hạn EM](../experiments/em_iteration_study/README.md) · [Speaker I](../experiments/speaker_I_analysis/ANALYSIS.md).
+
+<!-- extended-bt4 -->
+
 ## Quyết định từ Train
 
 Cross-validation đủ **15 tổ hợp** và **75 lượt cấu hình–fold**. Baseline 5×1 đạt **829/1040 (79.71%)**. Cao nhất là **7 state × 2 Gaussian/state**, **864/1040 (83.08%)**. Độ lệch chuẩn giữa các fold là 10.12 điểm phần trăm. Kết quả theo fold gồm fold 1 175/208, fold 2 132/208, fold 3 185/208, fold 4 181/208, fold 5 191/208.

@@ -1,0 +1,2 @@
+# Chọn mô hình
+Tái sử dụng [lưới 24 tổ hợp](../../experiments/extended_states/figures/extended_grid.svg), [đối chứng 45/100 vòng](../../experiments/em_iteration_study/figures/iterations.svg) và [biến động tham số](../../experiments/em_iteration_study/figures/parameters.svg). Trục trạng thái, mixture, phần trăm OOF, thời gian giây và số tham số đã ghi trực tiếp. S9_G1 và S10_G1 cùng 867 đúng tại 45 vòng. S9_G1 ít hơn 4.108 tham số.

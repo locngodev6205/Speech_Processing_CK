@@ -1,0 +1,9 @@
+{
+  "fit_s": 116.59214243400129,
+  "count": 52,
+  "statuses": {
+    "converged": 40,
+    "max_iter": 11,
+    "decrease": 1
+  }
+}

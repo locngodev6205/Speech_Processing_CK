@@ -1,0 +1,10 @@
+{
+  "fold": 2,
+  "states": 7,
+  "mixtures": 2,
+  "files": 52,
+  "top1": 10,
+  "top3": 24,
+  "top5": 29,
+  "median_rank": 4.0
+}

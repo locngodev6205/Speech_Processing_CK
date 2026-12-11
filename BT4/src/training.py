@@ -187,3 +187,34 @@ def train(data, label_path, cfg, root, workers):
                train_frames=sum(map(len, features)),train_wavs=len(records),completed_folds=len(completed)))
     from .visualization import train_figures
     train_figures(root,records,features,cfg,models,em,snapshots,ranked,oof,words,mock_rows,mock_score)
+
+
+def refit_locked(data, label_path, cfg, root):
+    """Refit the selected topology using the locked Train and fixed feature config."""
+    global CORPUS
+    logging.getLogger("hmmlearn.base").setLevel(logging.ERROR)
+    selected=cfg["official_selection"]
+    lock=json.loads((root/"results/locked.json").read_text())
+    assert all(lock[k]==selected[k] for k in ("states","mixtures"))
+    feature_cfg={k:v for k,v in cfg.items() if k!="official_selection"}
+    if (lock["pipeline_sha256"]!=recognition.pipeline_hash()
+            or feature_cfg!=lock["config"] or feature_cfg["max_iter"]!=selected["max_iter"]):
+        raise ValueError("Cấu hình khóa lệch. Chạy lại thực nghiệm trước khi đổi tham số.")
+    words=dataset.vocabulary(label_path)
+    records=list(dataset.discover(data,words))
+    manifest,issues=dataset.audit(records)
+    signature=hashlib.sha256(json.dumps([manifest,words],ensure_ascii=False,
+                                        sort_keys=True).encode()).hexdigest()
+    if issues or signature!=lock["train_sha256"]:
+        raise ValueError("Train không khớp checksum đã khóa")
+    features,_=extract(records,feature_cfg,root/".cache",signature,root/"results")
+    CORPUS=feature_cfg,words,records,features,(),root
+    models,diagnostics,_=fit_set(range(len(records)),selected["states"],selected["mixtures"])
+    probe=features[:3]
+    np.testing.assert_allclose(recognition.scores(probe,models),
+                               [[m.score(x) for m in models.values()] for x in probe],atol=1e-7)
+    path=recognition.save(root/"models/final",models,dict(lock,kind="final"))
+    _,loaded=recognition.load(path)
+    np.testing.assert_allclose(recognition.scores(probe,models),recognition.scores(probe,loaded))
+    ev.dump(root/"results/final_em.json",diagnostics)
+    print(f"Refit mô hình đã khóa: {path}")

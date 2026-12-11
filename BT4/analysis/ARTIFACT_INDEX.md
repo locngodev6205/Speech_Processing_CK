@@ -1,5 +1,11 @@
 # Danh mục bằng chứng
 
+<!-- extended-bt4 -->
+
+> Phiên bản bổ sung chọn **S9_G1, tối đa 45 vòng EM**, OOF **867/1.040 (83.37%)**, Mock **86.06%**. CLI mặc định nạp bundle mới. Các nhận xét ghi trước đợt bổ sung ở phần dưới mô tả baseline S7_G2 / 45. [So sánh trước/sau](../experiments/selection/README.md) · [Lưới 24 cấu hình](../experiments/extended_states/README.md) · [Giới hạn EM](../experiments/em_iteration_study/README.md) · [Speaker I](../experiments/speaker_I_analysis/ANALYSIS.md).
+
+<!-- extended-bt4 -->
+
 | Hạng mục | Tệp |
 |---|---|
 | Cấu hình và lệnh | [config.json](../config.json), [run.py](../run.py), [QUICK_TEST](../QUICK_TEST.md) |

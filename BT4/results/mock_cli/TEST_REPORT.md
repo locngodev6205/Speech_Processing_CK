@@ -2,7 +2,9 @@
 
 Model: mock_validation_fold_1
 
-- Accuracy: 84.13%
-- Có nhãn: 208/208
-- Lỗi đọc WAV: 0
+- Phát hiện: 208 WAV
+- Đọc thành công: 208
+- Chấm được: 208
+- Có nhãn hợp lệ và được chấm: 208
+- Accuracy trên WAV được chấm và có nhãn: 86.06%
 - Điểm Forward của 52 mô hình: test_scores.csv

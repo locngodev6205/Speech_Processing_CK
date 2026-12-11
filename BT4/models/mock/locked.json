@@ -1,6 +1,6 @@
 {
-  "states": 7,
-  "mixtures": 2,
+  "states": 9,
+  "mixtures": 1,
   "config": {
     "sample_rate": 16000,
     "frame_size": 400,
@@ -19,7 +19,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
     ],
     "mixtures": [
       1,
@@ -89,29 +92,41 @@
   "train_sha256": "f56c68107178eb59930fb891bbfa5ac77889c853d88983948acc06e399da4ad6",
   "pipeline_sha256": "55e0dbd27dfe6807430062f4b6cdb361405bbc198e1c2ae3ee992e1c3288d34e",
   "cv": {
-    "states": 7,
-    "mixtures": 2,
+    "states": 9,
+    "mixtures": 1,
+    "max_iter": 45,
     "folds": 5,
-    "correct": 864,
+    "correct": 867,
     "total": 1040,
-    "accuracy": 0.8307692307692308,
-    "fold_sd": 0.10123132452501428,
-    "parameters": 57460,
-    "fit_s": 494.7162062759962,
-    "infer_s": 5.432401742997172,
-    "converged": 206,
-    "nonconverged": 54
+    "accuracy": 0.8336538461538462,
+    "fold_sd": 0.0963747462563525,
+    "parameters": 36920,
+    "fit_s": 750.5624267670028,
+    "infer_s": 9.05688520900003,
+    "converged": 218,
+    "max_iter_reached": 41,
+    "decrease": 1,
+    "numeric_warning": 0,
+    "nonconverged": 42,
+    "mean_iter": 30.73076923076923,
+    "max_actual": 45,
+    "speaker_I": 0.19230769230769232,
+    "speaker_min": 0.19230769230769232,
+    "speaker_median": 0.9038461538461539,
+    "speaker_sd": 0.19708254885983373,
+    "speakers_ge80": 11,
+    "speakers_100": 5
   },
   "selection": [
-    "oof_accuracy_desc",
+    "all_5_folds",
+    "accuracy_desc",
     "parameters_asc",
     "nonconverged_asc",
     "fold_sd_asc",
-    "states_asc",
-    "mixtures_asc"
+    "fit_time_asc"
   ],
   "versions": {
-    "numpy": "2.5.5",
+    "numpy": "2.5.4",
     "scipy": "1.18.1",
     "librosa": "0.11.0",
     "hmmlearn": "0.3.3",
