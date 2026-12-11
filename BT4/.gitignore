@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.cache/
+*.wav
+*.docx
+official_test/

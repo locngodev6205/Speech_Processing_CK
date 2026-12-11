@@ -1,18 +1,17 @@
-# BT4 – Nhận dạng tiếng nói rời rạc không phụ thuộc người nói (MFCC + GMM–HMM)
+# BT4 · Nhận dạng 52 từ rời rạc độc lập người nói
 
-> **Trạng thái:** Đang thực hiện – chưa tích hợp vào nhánh `main`.
+Mỗi từ có một GMM-HMM. Đầu vào mỗi HMM là chuỗi MFCC 39 chiều, bảo toàn thứ tự thời gian. BT4 kế thừa cách tính MFCC và khởi tạo HMM của BT3, thay vùng 1/3 giữa bằng một vùng từ liên tục giữa hai biên phát âm có đệm 100 ms mỗi đầu. Mọi tổ hợp dùng pipeline giống nhau.
 
-## Thông tin chung
+## Cài đặt và chạy
 
-- **Phụ trách:** Ngô Văn Lộc ([`@locngodev6205`](https://github.com/locngodev6205))
-- **Nhánh phát triển dự kiến:** `ngovanloc` (hoặc nhánh tính năng BT4 riêng của thành viên phụ trách)
-- **Phạm vi theo yêu cầu học phần:**
-  - Mở rộng mô hình GMM–HMM từ bài toán 5 nguyên âm (BT3) sang bài toán nhận dạng **từ đơn rời rạc** (tập huấn luyện gồm 20 người nói có mã A–T, mỗi người 52 từ kèm `TextLabels`; tập kiểm thử do giảng viên cung cấp đầu buổi thi).
-  - Đặc trưng MFCC cố định **39 chiều** (`MFCC + Δ + ΔΔ`), khảo sát số trạng thái `nStates` theo độ dài âm vị của từ và số thành phần Gaussian `nMixes ∈ {1, 2, 3}`.
-  - Báo cáo độ chính xác validation/CV, đường hội tụ log-likelihood EM, ma trận nhầm lẫn và chuỗi trạng thái tối ưu Viterbi trên 5 mẫu kiểm thử ngẫu nhiên.
+```bash
+python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run.py --phase train \
+  --data /duong/dan/train --labels /duong/dan/TextLabels.docx --workers 5
+python run.py --phase predict --wav /duong/dan/mot-tu.wav
+python run.py --phase test --data /duong/dan/test
+```
 
-## Quy ước khi tích hợp vào `main`
+Train đọc bộ A–T và nhãn chính thức. Test chỉ cần thư mục WAV và `models/final/words.npz`. CPU Linux được dùng để chạy thực nghiệm. Xem [hướng dẫn buổi thi](QUICK_TEST.md), [báo cáo](REPORT.md) và [danh mục sản phẩm](analysis/ARTIFACT_INDEX.md). Notebook đọc số liệu đã lưu. Chạy `python scripts/build_excalidraw.py` để dựng canvas từ PNG hiện có.
 
-1. Đặt toàn bộ mã nguồn, notebook, cấu hình, hình ảnh và bảng kết quả của BT4 trong thư mục `BT4/` (không sửa đổi mã nguồn hoặc kết quả của `BT1/`, `BT2/`, `BT3/`, `speech_processing/`, `results/`).
-2. Tích hợp bằng `git merge --no-ff` (không squash) để bảo toàn lịch sử commit và thông tin tác giả của thành viên.
-3. Sau khi merge, cập nhật `README.md` gốc (bảng kết quả, cấu trúc thư mục, hướng dẫn chạy BT4) và cập nhật báo cáo cuối kỳ tại các vị trí đã đánh dấu comment.
+Tập Train lấy từ [Google Drive trong đề BT4](https://drive.google.com/drive/folders/1cI1Osib9oFyVJT878WEDKrw-AWsg-YIc?usp=sharing). WAV và TextLabels gốc nằm ngoài Git.
